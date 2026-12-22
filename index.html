@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী | Shamsher Ali Jamiya Kasimiya Noakhali</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --primary: #0f5132;
@@ -22,11 +24,39 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Hind Siliguri', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
+    }
+
+    /* Logo and Main Banner */
+    .site-cover {
+      background: #ffffff;
+      text-align: center;
+      padding: 22px 12px 0;
+    }
+
+    .site-logo {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 18px;
+    }
+
+    .main-banner {
+      width: 100%;
+      line-height: 0;
+    }
+
+    .main-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
     }
 
     /* Top Bar */
@@ -36,6 +66,7 @@
       font-size: 0.9rem;
       padding: 8px 16px;
     }
+
     .topbar-inner {
       max-width: 1120px;
       margin: 0 auto;
@@ -54,6 +85,7 @@
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
+
     .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
@@ -63,31 +95,37 @@
       justify-content: space-between;
       gap: 16px;
     }
+
     .brand {
       display: flex;
       flex-direction: column;
     }
+
     .brand-ar {
       font-family: 'Amiri', serif;
       font-size: 1.15rem;
       color: var(--primary);
       line-height: 1.2;
     }
+
     .brand-bn {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--primary-dark);
       line-height: 1.2;
     }
+
     .brand-en {
       font-size: 0.82rem;
       color: var(--muted);
     }
+
     nav {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
     }
+
     nav a {
       text-decoration: none;
       color: var(--text);
@@ -97,71 +135,11 @@
       border-radius: 6px;
       transition: 0.2s;
     }
+
     nav a:hover {
       background: var(--accent-light);
       color: var(--primary-dark);
     }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(9,54,33,0.95), rgba(15,81,50,0.92));
-      color: #fff;
-      padding: 64px 16px;
-      text-align: center;
-    }
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #161616;
-      font-weight: 700;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
-    }
-    .hero-ar {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      color: var(--accent-light);
-      margin-bottom: 6px;
-    }
-    .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3rem);
-      line-height: 1.25;
-      margin-bottom: 8px;
-    }
-    .hero-en {
-      font-size: 1.1rem;
-      opacity: 0.92;
-      margin-bottom: 18px;
-    }
-    .hero p {
-      font-size: 1.08rem;
-      opacity: 0.95;
-      margin-bottom: 26px;
-    }
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .btn-gold { background: var(--accent); color: #161616; }
-    .btn-outline { border: 2px solid #fff; color: #fff; }
 
     /* Sections */
     section {
@@ -169,15 +147,18 @@
       margin: 0 auto;
       padding: 56px 16px;
     }
+
     .section-title {
       text-align: center;
       margin-bottom: 32px;
     }
+
     .section-title h2 {
       font-size: 2rem;
       color: var(--primary-dark);
       margin-bottom: 6px;
     }
+
     .section-title p {
       color: var(--muted);
     }
@@ -188,11 +169,13 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -200,6 +183,7 @@
       padding: 24px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
+
     .card h3 {
       color: var(--primary);
       margin-bottom: 10px;
@@ -213,6 +197,7 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 14px;
     }
+
     .features li {
       background: #fff;
       border-left: 4px solid var(--primary);
@@ -227,7 +212,12 @@
       display: grid;
       gap: 14px;
     }
-    label { font-weight: 600; font-size: 0.95rem; }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
     input, select, textarea {
       width: 100%;
       padding: 11px 13px;
@@ -237,6 +227,7 @@
       font-size: 1rem;
       background: #fff;
     }
+
     .notice-box {
       margin-top: 12px;
       padding: 12px 14px;
@@ -247,14 +238,34 @@
       display: none;
     }
 
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #161616;
+    }
+
     /* Contact & Footer */
-    .contact-item { margin-bottom: 12px; }
+    .contact-item {
+      margin-bottom: 12px;
+    }
+
     .phone-link {
       color: var(--primary);
       font-weight: 700;
       text-decoration: none;
       font-size: 1.12rem;
     }
+
     footer {
       background: var(--primary-dark);
       color: #e2ece6;
@@ -262,9 +273,60 @@
       padding: 28px 16px;
       margin-top: 24px;
     }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      .site-cover {
+        padding: 14px 8px 0;
+      }
+
+      .site-logo {
+        width: 95px;
+        height: 95px;
+        margin-bottom: 12px;
+      }
+
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        gap: 6px;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+      }
+
+      .section-title h2 {
+        font-size: 1.65rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
+
 <body>
+
+  <!-- Madrasa Logo and Main Banner -->
+  <div class="site-cover">
+    <img
+      src="logo.png"
+      alt="শমশের আলী জামিয়া কাসিমিয়ার লোগো"
+      class="site-logo"
+    />
+
+    <div class="main-banner">
+      <img
+        src="main-banner.jpg"
+        alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী"
+      />
+    </div>
+  </div>
 
   <div class="topbar">
     <div class="topbar-inner">
@@ -280,6 +342,7 @@
         <span class="brand-bn">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</span>
         <span class="brand-en">Shamsher Ali Jamiya Kasimiya Noakhali</span>
       </div>
+
       <nav>
         <a href="#about">পরিচিতি</a>
         <a href="#departments">বিভাগসমূহ</a>
@@ -290,28 +353,12 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="badge">নতুন শিক্ষাবর্ষে ভর্তি চলছে</div>
-      <div class="hero-ar">الجامعة القاسمية شمشير علي نواخالي</div>
-      <h1>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</h1>
-      <div class="hero-en">Shamsher Ali Jamiya Kasimiya Noakhali</div>
-      <p>
-        বিশিষ্ট ইসলামী চিন্তাবিদ, আলেমেদ্বীন ও বিশিষ্ট ব্যক্তিবর্গের সু-পরামর্শে পরিচালিত একটি আদর্শ দ্বীনি শিক্ষাপ্রতিষ্ঠান।
-        উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
-      </p>
-      <div class="btns">
-        <a href="#admission" class="btn btn-gold">অনলাইন ভর্তি আবেদন</a>
-        <a href="#contact" class="btn btn-outline">যোগাযোগ ও ঠিকানা</a>
-      </div>
-    </div>
-  </section>
-
   <section id="about">
     <div class="section-title">
       <h2>মাদরাসা পরিচিতি</h2>
       <p>দ্বীনি ইলম ও আধুনিক শিক্ষার সমন্বয়ে আদর্শ মানুষ গড়ার প্রত্যয়</p>
     </div>
+
     <div class="card">
       <p>
         <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong> চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,
@@ -326,19 +373,23 @@
       <h2>বিভাগসমূহ</h2>
       <p>শিক্ষার্থীদের যোগ্যতা ও বয়স অনুযায়ী সুবিন্যস্ত পাঠদান</p>
     </div>
+
     <div class="grid-2">
       <div class="card">
         <h3>কিতাব বিভাগ</h3>
         <p>চতুর্থ জামাত থেকে শরহে বেকায়া পর্যন্ত উন্নত মানের কিতাব পাঠদান ও তামরিন।</p>
       </div>
+
       <div class="card">
         <h3>হিফজুল কুরআন বিভাগ</h3>
         <p>তাজবীদ ও মাখরাজ ঠিক রেখে নির্ভুল ও দ্রুত কুরআন হিফজের বিশেষ ব্যবস্থা।</p>
       </div>
+
       <div class="card">
         <h3>নাজেরা বিভাগ</h3>
         <p>শুদ্ধ উচ্চারণে কুরআন মাজিদ দেখে দেখে পড়ার দক্ষতা অর্জনের বিভাগ।</p>
       </div>
+
       <div class="card">
         <h3>নূরানী বিভাগ</h3>
         <p>শিশুদের প্রাথমিক আরবী, কায়দা, আমপারা ও বুনিয়াদি দ্বীনি শিক্ষার ভিত্তি তৈরি।</p>
@@ -351,6 +402,7 @@
       <h2>আমাদের বৈশিষ্ট্যসমূহ</h2>
       <p>যা আমাদের প্রতিষ্ঠানকে আলাদা করে তোলে</p>
     </div>
+
     <ul class="features">
       <li>বিশিষ্ট ইসলামী চিন্তাবিদ, আলেমেদ্বীন ও বিশিষ্ট ব্যক্তিবর্গের সু-পরামর্শে পরিচালিত।</li>
       <li>সুন্নাতে রাসূল (সা.) এর আমলী জিন্দেগীর বাস্তব অনুশীলন।</li>
@@ -367,20 +419,25 @@
       <h2>নতুন শিক্ষাবর্ষে ভর্তি চলছে</h2>
       <p>প্রাথমিক আবেদন ফরম পূরণ করুন (অথবা সরাসরি অফিসে যোগাযোগ করুন)</p>
     </div>
+
     <div class="card" style="max-width: 720px; margin: 0 auto;">
       <form id="admissionForm">
+
         <div>
           <label for="studentName">শিক্ষার্থীর নাম</label>
           <input type="text" id="studentName" required placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" />
         </div>
+
         <div>
           <label for="guardianName">অভিভাবকের নাম</label>
           <input type="text" id="guardianName" required placeholder="পিতা বা অভিভাবকের নাম" />
         </div>
+
         <div>
           <label for="phone">মোবাইল নম্বর</label>
           <input type="tel" id="phone" required placeholder="01XXXXXXXXX" />
         </div>
+
         <div>
           <label for="dept">কাঙ্ক্ষিত বিভাগ</label>
           <select id="dept" required>
@@ -391,12 +448,15 @@
             <option value="কিতাব বিভাগ (৪র্থ জামাত - শরহে বেকায়া)">কিতাব বিভাগ (চতুর্থ জামাত - শরহে বেকায়া)</option>
           </select>
         </div>
+
         <div>
           <label for="note">পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান / মন্তব্য (ঐচ্ছিক)</label>
           <textarea id="note" rows="3" placeholder="যেমন: পূর্বের জামাত বা বিশেষ কোনো তথ্য"></textarea>
         </div>
+
         <button type="submit" class="btn btn-gold">আবেদন জমা দিন</button>
         <div id="formMsg" class="notice-box"></div>
+
       </form>
     </div>
   </section>
@@ -406,23 +466,29 @@
       <h2>যোগাযোগ ও ঠিকানা</h2>
       <p>ভর্তি, পরামর্শ বা যেকোনো প্রয়োজনে যোগাযোগ করুন</p>
     </div>
+
     <div class="grid-2">
       <div class="card">
         <h3>ঠিকানা</h3>
+
         <p class="contact-item">
           চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,<br>
           উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
         </p>
+
         <p style="color: var(--muted); font-size: 0.95rem;">
           টিপস: Google Maps-এ মাদরাসার পিন লোকেশন যোগ করে এখানে Embed লিংক বসালে অভিভাবকরা সহজেই আসতে পারবেন।
         </p>
       </div>
+
       <div class="card">
         <h3>জরুরি যোগাযোগ</h3>
+
         <div class="contact-item">
           <div><strong>মুহতামিম</strong></div>
           <a class="phone-link" href="tel:01811625585">০১৮১১-৬২৫৫৮৫</a>
         </div>
+
         <div class="contact-item">
           <div><strong>নায়েবে মুহতামিম ও নূরানী বিভাগের প্রধান</strong></div>
           <a class="phone-link" href="tel:01830767721">০১৮৩০-৭৬৭৭২১</a>
@@ -442,23 +508,27 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+
       const name = document.getElementById('studentName').value.trim();
       const dept = document.getElementById('dept').value;
       const phone = document.getElementById('phone').value.trim();
 
-      // সরাসরি WhatsApp-এ আবেদন পাঠানোর লিংক (মুহতামিমের নম্বরে)
+      // সরাসরি WhatsApp-এ আবেদন পাঠানোর লিংক
       const text = encodeURIComponent(
         `আসসালামু আলাইকুম। নতুন শিক্ষাবর্ষে ভর্তির প্রাথমিক আবেদন:\n` +
         `শিক্ষার্থীর নাম: ${name}\n` +
         `বিভাগ: ${dept}\n` +
         `মোবাইল: ${phone}`
       );
+
       const waUrl = `https://wa.me/8801811625585?text=${text}`;
 
       msg.style.display = 'block';
       msg.innerHTML = `জাযাকাল্লাহু খাইরান! আপনার আবেদনটি প্রস্তুত হয়েছে। <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp-এ পাঠাতে এখানে ক্লিক করুন</a> অথবা সরাসরি <strong>০১৮১১-৬২৫৫৮৫</strong> নম্বরে কল করুন।`;
+
       form.reset();
     });
   </script>
+
 </body>
 </html>
