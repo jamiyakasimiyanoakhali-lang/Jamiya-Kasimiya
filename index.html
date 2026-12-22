@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn" dir="ltr">
 <head>
@@ -10,14 +11,24 @@
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="shortcut icon" type="image/png" href="logo.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Bangla Font: SolaimanLipi -->
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+
+  <!-- Arabic Font: Ali Moshref Thulth -->
+  <style>
+    @font-face {
+      font-family: 'Amoshref Thulth';
+      src: url('https://rtlfonts.com/fonts/amoshref-thulth/amoshref-thulth_rtlfonts.com.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+  </style>
 
   <style>
     :root {
-      --primary: #0f5132;
-      --primary-dark: #093621;
+      --primary: #0077b6;
+      --primary-dark: #023e5a;
+      --ocean-blue: #0077b6;
       --accent: #c9972c;
       --accent-light: #f6ecd3;
       --bg: #f7f9f7;
@@ -38,7 +49,7 @@
     }
 
     body {
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: 'SolaimanLipi', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
@@ -48,8 +59,16 @@
 
     .site-cover {
       background: #ffffff;
-      padding: 25px 16px 0;
+      padding: 0;
       text-align: center;
+    }
+
+    /* Ocean Blue Identity Background */
+
+    .identity-panel {
+      background: var(--ocean-blue);
+      color: #ffffff;
+      padding: 25px 16px 20px;
     }
 
     .identity-row {
@@ -62,7 +81,7 @@
     }
 
     .identity-english {
-      color: var(--primary-dark);
+      color: #ffffff;
       font-size: clamp(1.1rem, 2vw, 1.65rem);
       font-weight: 700;
       line-height: 1.5;
@@ -70,10 +89,10 @@
     }
 
     .identity-arabic {
-      font-family: 'Amiri', serif;
-      color: var(--primary-dark);
+      font-family: 'Amoshref Thulth', 'Amiri', serif;
+      color: #ffffff;
       font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-      line-height: 1.5;
+      line-height: 1.7;
       text-align: center;
       direction: rtl;
     }
@@ -90,17 +109,17 @@
       max-width: 1200px;
       margin: 12px auto 0;
       padding: 5px 0 0;
-      color: var(--primary-dark);
+      color: #ffffff;
       font-size: clamp(1.8rem, 4.5vw, 3.2rem);
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.5;
       text-align: center;
     }
 
     .identity-address {
       max-width: 1100px;
-      margin: 5px auto 18px;
-      color: var(--muted);
+      margin: 5px auto 0;
+      color: #ffffff;
       font-size: clamp(0.9rem, 1.5vw, 1.15rem);
       text-align: center;
     }
@@ -151,37 +170,14 @@
       padding: 12px 16px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-ar {
-      font-family: 'Amiri', serif;
-      font-size: 1.15rem;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .brand-bn {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      line-height: 1.2;
-    }
-
-    .brand-en {
-      font-size: 0.82rem;
-      color: var(--muted);
     }
 
     nav {
       display: flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 14px;
     }
 
@@ -387,6 +383,7 @@
       border: none;
       cursor: pointer;
       font-size: 1rem;
+      font-family: inherit;
     }
 
     .btn-gold {
@@ -419,8 +416,8 @@
 
     @media (max-width: 650px) {
 
-      .site-cover {
-        padding: 15px 10px 0;
+      .identity-panel {
+        padding: 15px 10px 15px;
       }
 
       .identity-row {
@@ -435,31 +432,33 @@
 
       .identity-english {
         font-size: 0.9rem;
-        line-height: 1.4;
+        line-height: 1.5;
       }
 
       .identity-arabic {
         font-size: 1.15rem;
-        line-height: 1.5;
+        line-height: 1.7;
       }
 
       .identity-bangla {
         font-size: 1.65rem;
         margin-top: 10px;
+        line-height: 1.5;
       }
 
       .identity-address {
         font-size: 0.85rem;
-        line-height: 1.5;
-        margin-bottom: 12px;
+        line-height: 1.6;
       }
 
       .nav-wrap {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        padding: 10px;
       }
 
       nav {
+        justify-content: center;
         gap: 6px;
       }
 
@@ -481,6 +480,7 @@
     }
 
     @media (max-width: 380px) {
+
       .identity-row {
         grid-template-columns: 1fr 78px 1fr;
         gap: 3px;
@@ -512,27 +512,31 @@
 
   <div class="site-cover">
 
-    <div class="identity-row">
+    <div class="identity-panel">
 
-      <div class="identity-english">
-        Shamsher Ali Jamiya Kasimiya Noakhali
+      <div class="identity-row">
+
+        <div class="identity-english">
+          Shamsher Ali Jamiya Kasimiya Noakhali
+        </div>
+
+        <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
+
+        <div class="identity-arabic">
+          الجامعة القاسمية شمشير علي نواخالي
+        </div>
+
       </div>
 
-      <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
+      <h1 class="identity-bangla">
+        শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী
+      </h1>
 
-      <div class="identity-arabic">
-        الجامعة القاسمية شمشير علي نواخالي
-      </div>
+      <p class="identity-address">
+        উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
+      </p>
 
     </div>
-
-    <h1 class="identity-bangla">
-      শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী
-    </h1>
-
-    <p class="identity-address">
-      উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
-    </p>
 
     <div class="main-banner">
       <img src="main-banner.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী" />
@@ -545,7 +549,7 @@
   <div class="topbar">
     <div class="topbar-inner">
       <span>📍 উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী</span>
-      <span>📞 মুহতামিম: 01811-625585 | নায়েবে মুহতামিম: 01830-767721</span>
+      <span>📞 মাওলানা নোমান আল আতিকী, মুহতামিম: 01811-625585</span>
     </div>
   </div>
 
@@ -553,12 +557,6 @@
 
   <header>
     <div class="nav-wrap">
-
-      <div class="brand">
-        <span class="brand-ar">الجامعة القاسمية شمشير علي نواخالي</span>
-        <span class="brand-bn">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</span>
-        <span class="brand-en">Shamsher Ali Jamiya Kasimiya Noakhali</span>
-      </div>
 
       <nav>
         <a href="#about">পরিচিতি</a>
@@ -584,7 +582,7 @@
     <div class="card">
       <p>
         <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
-        চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ১০০ গজ উত্তরে,
+        চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,
         উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালীতে অবস্থিত।
         কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশে এখানে কুরআন-হাদিসের বিশুদ্ধ শিক্ষার পাশাপাশি
         বাংলা, অংক ও ইংরেজি শিক্ষার ওপর বিশেষ গুরুত্ব দেওয়া হয়।
@@ -749,7 +747,7 @@
             <td class="staff-name">হা. মাও. ওমায়ের হুসাইন সাহেব</td>
             <td>মুদাররিস</td>
             <td>হিফজ্ বিভাগ</td>
-            <td class="staff-phone"><a href="tel:01568308628">01568-308628</a></td>
+            <td class="staff-phone"><a href="tel:01568309628">01568-309628</a></td>
           </tr>
 
           <tr>
@@ -851,7 +849,7 @@
         <h3>ঠিকানা</h3>
 
         <p class="contact-item">
-          চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,<br>
+          চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ১০০ গজ উত্তরে,<br>
           উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
         </p>
 
@@ -869,7 +867,7 @@
         </div>
 
         <div class="contact-item">
-          <div><strong>নায়েবে মুহতামিম ও নূরানী বিভাগের প্রধান</strong></div>
+          <div><strong>নূরানী বিভাগের ভর্তির জন্য যোগাযোগ</strong></div>
           <a class="phone-link" href="tel:01830767721">০১৮৩০-৭৬৭৭২১</a>
         </div>
       </div>
