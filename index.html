@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী | Shamsher Ali Jamiya Kasimiya Noakhali</title>
+
+  <title>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +23,15 @@
       --border: #dce5df;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: 'Hind Siliguri', sans-serif;
@@ -32,19 +40,65 @@
       line-height: 1.7;
     }
 
-    /* Logo and Main Banner */
+    /* Main Madrasa Header */
+
     .site-cover {
       background: #ffffff;
+      padding: 25px 16px 0;
       text-align: center;
-      padding: 22px 12px 0;
+    }
+
+    .identity-row {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 155px 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .identity-english {
+      color: var(--primary-dark);
+      font-size: clamp(1.1rem, 2vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .identity-arabic {
+      font-family: 'Amiri', serif;
+      color: var(--primary-dark);
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      line-height: 1.5;
+      text-align: center;
+      direction: rtl;
     }
 
     .site-logo {
-      width: 125px;
-      height: 125px;
+      width: 145px;
+      height: 145px;
       object-fit: contain;
       display: block;
-      margin: 0 auto 18px;
+      margin: 0 auto;
+    }
+
+    .identity-bangla {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 5px 0 0;
+      color: var(--primary-dark);
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .identity-address {
+      max-width: 1100px;
+      margin: 5px auto 18px;
+      color: var(--muted);
+      font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+      text-align: center;
     }
 
     .main-banner {
@@ -56,10 +110,10 @@
       width: 100%;
       height: auto;
       display: block;
-      object-fit: contain;
     }
 
     /* Top Bar */
+
     .topbar {
       background: var(--primary-dark);
       color: #fff;
@@ -76,7 +130,8 @@
       gap: 10px;
     }
 
-    /* Header & Nav */
+    /* Navigation */
+
     header {
       background: #fff;
       border-bottom: 3px solid var(--accent);
@@ -142,6 +197,7 @@
     }
 
     /* Sections */
+
     section {
       max-width: 1120px;
       margin: 0 auto;
@@ -163,7 +219,8 @@
       color: var(--muted);
     }
 
-    /* Cards & Grids */
+    /* Cards and Grids */
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -190,7 +247,8 @@
       font-size: 1.28rem;
     }
 
-    /* Features list */
+    /* Features */
+
     .features {
       list-style: none;
       display: grid;
@@ -208,6 +266,7 @@
     }
 
     /* Admission Form */
+
     form {
       display: grid;
       gap: 14px;
@@ -254,7 +313,8 @@
       color: #161616;
     }
 
-    /* Contact & Footer */
+    /* Contact and Footer */
+
     .contact-item {
       margin-bottom: 12px;
     }
@@ -275,14 +335,41 @@
     }
 
     /* Mobile Responsive */
-    @media (max-width: 600px) {
+
+    @media (max-width: 650px) {
+
       .site-cover {
-        padding: 14px 8px 0;
+        padding: 15px 10px 0;
+      }
+
+      .identity-row {
+        grid-template-columns: 1fr 95px 1fr;
+        gap: 6px;
       }
 
       .site-logo {
-        width: 95px;
-        height: 95px;
+        width: 90px;
+        height: 90px;
+      }
+
+      .identity-english {
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      .identity-arabic {
+        font-size: 1.15rem;
+        line-height: 1.5;
+      }
+
+      .identity-bangla {
+        font-size: 1.65rem;
+        margin-top: 10px;
+      }
+
+      .identity-address {
+        font-size: 0.85rem;
+        line-height: 1.5;
         margin-bottom: 12px;
       }
 
@@ -307,18 +394,64 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 380px) {
+      .identity-row {
+        grid-template-columns: 1fr 78px 1fr;
+        gap: 3px;
+      }
+
+      .site-logo {
+        width: 75px;
+        height: 75px;
+      }
+
+      .identity-english {
+        font-size: 0.78rem;
+      }
+
+      .identity-arabic {
+        font-size: 1rem;
+      }
+
+      .identity-bangla {
+        font-size: 1.4rem;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- Madrasa Logo and Main Banner -->
+  <!-- Main Madrasa Identity Header -->
+
   <div class="site-cover">
-    <img
-      src="logo.png"
-      alt="শমশের আলী জামিয়া কাসিমিয়ার লোগো"
-      class="site-logo"
-    />
+
+    <div class="identity-row">
+
+      <div class="identity-english">
+        Shamsher Ali Jamiya Kasimiya Noakhali
+      </div>
+
+      <img
+        src="logo.png"
+        alt="মাদরাসার লোগো"
+        class="site-logo"
+      />
+
+      <div class="identity-arabic">
+        الجامعة القاسمية شمشير علي نواخالي
+      </div>
+
+    </div>
+
+    <h1 class="identity-bangla">
+      শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী
+    </h1>
+
+    <p class="identity-address">
+      উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
+    </p>
 
     <div class="main-banner">
       <img
@@ -326,7 +459,10 @@
         alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী"
       />
     </div>
+
   </div>
+
+  <!-- Top Bar -->
 
   <div class="topbar">
     <div class="topbar-inner">
@@ -335,8 +471,11 @@
     </div>
   </div>
 
+  <!-- Navigation -->
+
   <header>
     <div class="nav-wrap">
+
       <div class="brand">
         <span class="brand-ar">الجامعة القاسمية شمشير علي نواخالي</span>
         <span class="brand-bn">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</span>
@@ -350,10 +489,14 @@
         <a href="#admission">ভর্তি</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
+
     </div>
   </header>
 
+  <!-- About -->
+
   <section id="about">
+
     <div class="section-title">
       <h2>মাদরাসা পরিচিতি</h2>
       <p>দ্বীনি ইলম ও আধুনিক শিক্ষার সমন্বয়ে আদর্শ মানুষ গড়ার প্রত্যয়</p>
@@ -361,20 +504,27 @@
 
     <div class="card">
       <p>
-        <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong> চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,
-        উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালীতে অবস্থিত। কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশে
-        এখানে কুরআন-হাদিসের বিশুদ্ধ শিক্ষার পাশাপাশি বাংলা, অংক ও ইংরেজি শিক্ষার ওপর বিশেষ গুরুত্ব দেওয়া হয়।
+        <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
+        চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ২০০ গজ উত্তরে,
+        উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালীতে অবস্থিত।
+        কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশে এখানে কুরআন-হাদিসের বিশুদ্ধ শিক্ষার পাশাপাশি
+        বাংলা, অংক ও ইংরেজি শিক্ষার ওপর বিশেষ গুরুত্ব দেওয়া হয়।
       </p>
     </div>
+
   </section>
 
+  <!-- Departments -->
+
   <section id="departments">
+
     <div class="section-title">
       <h2>বিভাগসমূহ</h2>
       <p>শিক্ষার্থীদের যোগ্যতা ও বয়স অনুযায়ী সুবিন্যস্ত পাঠদান</p>
     </div>
 
     <div class="grid-2">
+
       <div class="card">
         <h3>কিতাব বিভাগ</h3>
         <p>চতুর্থ জামাত থেকে শরহে বেকায়া পর্যন্ত উন্নত মানের কিতাব পাঠদান ও তামরিন।</p>
@@ -394,10 +544,15 @@
         <h3>নূরানী বিভাগ</h3>
         <p>শিশুদের প্রাথমিক আরবী, কায়দা, আমপারা ও বুনিয়াদি দ্বীনি শিক্ষার ভিত্তি তৈরি।</p>
       </div>
+
     </div>
+
   </section>
 
+  <!-- Features -->
+
   <section id="features">
+
     <div class="section-title">
       <h2>আমাদের বৈশিষ্ট্যসমূহ</h2>
       <p>যা আমাদের প্রতিষ্ঠানকে আলাদা করে তোলে</p>
@@ -412,15 +567,20 @@
       <li>শরীয়ত সম্মত খেলাধুলা ও শরীর চর্চার সুব্যবস্থা।</li>
       <li>সম্পূর্ণ কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশ।</li>
     </ul>
+
   </section>
 
+  <!-- Admission -->
+
   <section id="admission">
+
     <div class="section-title">
       <h2>নতুন শিক্ষাবর্ষে ভর্তি চলছে</h2>
       <p>প্রাথমিক আবেদন ফরম পূরণ করুন (অথবা সরাসরি অফিসে যোগাযোগ করুন)</p>
     </div>
 
     <div class="card" style="max-width: 720px; margin: 0 auto;">
+
       <form id="admissionForm">
 
         <div>
@@ -455,19 +615,26 @@
         </div>
 
         <button type="submit" class="btn btn-gold">আবেদন জমা দিন</button>
+
         <div id="formMsg" class="notice-box"></div>
 
       </form>
+
     </div>
+
   </section>
 
+  <!-- Contact -->
+
   <section id="contact">
+
     <div class="section-title">
       <h2>যোগাযোগ ও ঠিকানা</h2>
       <p>ভর্তি, পরামর্শ বা যেকোনো প্রয়োজনে যোগাযোগ করুন</p>
     </div>
 
     <div class="grid-2">
+
       <div class="card">
         <h3>ঠিকানা</h3>
 
@@ -494,13 +661,25 @@
           <a class="phone-link" href="tel:01830767721">০১৮৩০-৭৬৭৭২১</a>
         </div>
       </div>
+
     </div>
+
   </section>
 
+  <!-- Footer -->
+
   <footer>
-    <p><strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong> | Shamsher Ali Jamiya Kasimiya Noakhali</p>
-    <p style="font-size: 0.9rem; opacity: 0.85;">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী</p>
+    <p>
+      <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
+      | Shamsher Ali Jamiya Kasimiya Noakhali
+    </p>
+
+    <p style="font-size: 0.9rem; opacity: 0.85;">
+      উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী
+    </p>
   </footer>
+
+  <!-- WhatsApp Admission Form -->
 
   <script>
     const form = document.getElementById('admissionForm');
@@ -510,21 +689,28 @@
       e.preventDefault();
 
       const name = document.getElementById('studentName').value.trim();
+      const guardian = document.getElementById('guardianName').value.trim();
       const dept = document.getElementById('dept').value;
       const phone = document.getElementById('phone').value.trim();
+      const note = document.getElementById('note').value.trim();
 
-      // সরাসরি WhatsApp-এ আবেদন পাঠানোর লিংক
       const text = encodeURIComponent(
         `আসসালামু আলাইকুম। নতুন শিক্ষাবর্ষে ভর্তির প্রাথমিক আবেদন:\n` +
         `শিক্ষার্থীর নাম: ${name}\n` +
+        `অভিভাবকের নাম: ${guardian}\n` +
         `বিভাগ: ${dept}\n` +
-        `মোবাইল: ${phone}`
+        `মোবাইল: ${phone}\n` +
+        `মন্তব্য: ${note}`
       );
 
       const waUrl = `https://wa.me/8801811625585?text=${text}`;
 
       msg.style.display = 'block';
-      msg.innerHTML = `জাযাকাল্লাহু খাইরান! আপনার আবেদনটি প্রস্তুত হয়েছে। <a href="${waUrl}" target="_blank" rel="noopener">WhatsApp-এ পাঠাতে এখানে ক্লিক করুন</a> অথবা সরাসরি <strong>০১৮১১-৬২৫৫৮৫</strong> নম্বরে কল করুন।`;
+
+      msg.innerHTML =
+        `জাযাকাল্লাহু খাইরান! আপনার আবেদনটি প্রস্তুত হয়েছে। ` +
+        `<a href="${waUrl}" target="_blank" rel="noopener">WhatsApp-এ পাঠাতে এখানে ক্লিক করুন</a> ` +
+        `অথবা সরাসরি <strong>০১৮১১-৬২৫৫৮৫</strong> নম্বরে কল করুন।`;
 
       form.reset();
     });
