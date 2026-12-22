@@ -265,6 +265,83 @@
       font-weight: 500;
     }
 
+    /* Teachers and Staff */
+
+    .staff-table-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    }
+
+    .staff-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+      text-align: center;
+    }
+
+    .staff-table th {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 14px 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .staff-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .staff-table tbody tr:nth-child(even) {
+      background: #f3f7f4;
+    }
+
+    .staff-table tbody tr:hover {
+      background: var(--accent-light);
+    }
+
+    .staff-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .staff-table .staff-name {
+      text-align: left;
+      font-weight: 600;
+      color: var(--primary-dark);
+      min-width: 230px;
+    }
+
+    .staff-table .staff-phone {
+      min-width: 155px;
+    }
+
+    .staff-table .staff-phone a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .staff-table .staff-phone a:hover {
+      color: #c07800;
+      text-decoration: underline;
+    }
+
+    .staff-table .serial {
+      width: 55px;
+    }
+
+    .staff-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
     /* Admission Form */
 
     form {
@@ -393,6 +470,10 @@
       .features {
         grid-template-columns: 1fr;
       }
+
+      .staff-table {
+        font-size: 0.9rem;
+      }
     }
 
     @media (max-width: 380px) {
@@ -433,11 +514,7 @@
         Shamsher Ali Jamiya Kasimiya Noakhali
       </div>
 
-      <img
-        src="logo.png"
-        alt="মাদরাসার লোগো"
-        class="site-logo"
-      />
+      <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
 
       <div class="identity-arabic">
         الجامعة القاسمية شمشير علي نواخالي
@@ -454,10 +531,7 @@
     </p>
 
     <div class="main-banner">
-      <img
-        src="main-banner.jpg"
-        alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী"
-      />
+      <img src="main-banner.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী" />
     </div>
 
   </div>
@@ -486,6 +560,7 @@
         <a href="#about">পরিচিতি</a>
         <a href="#departments">বিভাগসমূহ</a>
         <a href="#features">বৈশিষ্ট্য</a>
+        <a href="#staff">শিক্ষক ও কর্মকর্তা</a>
         <a href="#admission">ভর্তি</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
@@ -567,6 +642,145 @@
       <li>শরীয়ত সম্মত খেলাধুলা ও শরীর চর্চার সুব্যবস্থা।</li>
       <li>সম্পূর্ণ কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশ।</li>
     </ul>
+
+  </section>
+
+  <!-- Teachers and Staff -->
+
+  <section id="staff">
+
+    <div class="section-title">
+      <h2>শিক্ষক ও কর্মকর্তা পরিচিতি</h2>
+      <p>মাদরাসার সম্মানিত শিক্ষক ও কর্মকর্তা-কর্মচারীবৃন্দ</p>
+    </div>
+
+    <div class="staff-table-wrap">
+
+      <table class="staff-table">
+
+        <thead>
+          <tr>
+            <th class="serial">ক্র.</th>
+            <th>নাম</th>
+            <th>পদবী</th>
+            <th>যিম্মাদার জামাত</th>
+            <th>মোবাইল নাম্বার</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>১</td>
+            <td class="staff-name">মাওলানা নোমান আল আতিকী সাহেব</td>
+            <td>মুহতামীম</td>
+            <td>—</td>
+            <td class="staff-phone">
+              <a href="tel:01811625585">01811-625585</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>২</td>
+            <td class="staff-name">মাওলানা জয়নাল আবেদীন সাহেব</td>
+            <td>নায়েবে মুহতামীম</td>
+            <td>নুরানী প্রধান</td>
+            <td class="staff-phone">
+              <a href="tel:01830767721">01830-767721</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৩</td>
+            <td class="staff-name">মাওলানা এনায়েতুল্লাহ আল ফারুকী সাহেব</td>
+            <td>নাযেমে তালিমাত</td>
+            <td>হেদায়েতুন্নাহু</td>
+            <td class="staff-phone">
+              <a href="tel:01714491601">01714-491601</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৪</td>
+            <td class="staff-name">হা. মাও. মুফতি ফিরোজ আলম সাহেব</td>
+            <td>সহকারী নাযেমে তালীমাত</td>
+            <td>কাফিয়া</td>
+            <td class="staff-phone">
+              <a href="tel:01822971850">01822-971850</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৫</td>
+            <td class="staff-name">মাও. মুফতি আব্দুর রহমান সাহেব</td>
+            <td>মুদাররিস</td>
+            <td>মিজান</td>
+            <td class="staff-phone">
+              <a href="tel:01584010141">01584-010141</a><br>
+              <a href="tel:01629006261">01629-006261</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৬</td>
+            <td class="staff-name">হা. মাও. মুফতি মাহমুদুল হাসান সাহেব</td>
+            <td>নাযেমে দারুল ইকামা</td>
+            <td>খুসুসী</td>
+            <td class="staff-phone">
+              <a href="tel:01628708610">01628-708610</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৭</td>
+            <td class="staff-name">মাও. মুফতি মাকসুদুর রহমান মারুফ সাহেব</td>
+            <td>মুদাররিস</td>
+            <td>শরহে জামী</td>
+            <td class="staff-phone">
+              <a href="tel:01876593158">01876-593158</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৮</td>
+            <td class="staff-name">মাও. মুফতি আব্দুর রহিম সাহেব</td>
+            <td>মুদাররিস</td>
+            <td>নাহবেমীর</td>
+            <td class="staff-phone">
+              <a href="tel:01874591686">01874-591686</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>৯</td>
+            <td class="staff-name">হা. মাও. ওমায়ের হুসাইন সাহেব</td>
+            <td>মুদাররিস</td>
+            <td>হিফজ্ বিভাগ</td>
+            <td class="staff-phone">
+              <a href="tel:01568308628">01568-308628</a>
+            </td>
+          </tr>
+
+          <tr>
+            <td>১০</td>
+            <td class="staff-name">জনাব মাস্টার রেজাউল হক সাহেব</td>
+            <td>হিসাব রক্ষক</td>
+            <td>—</td>
+            <td class="staff-phone">
+              <a href="tel:01865610627">01865-610627</a>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p class="staff-note">
+      মোবাইল নম্বরে ক্লিক করলে সরাসরি কল করা যাবে। 
+      ছোট পর্দায় সম্পূর্ণ তালিকা দেখতে ডানে-বামে স্ক্রল করুন।
+    </p>
 
   </section>
 
