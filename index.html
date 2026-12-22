@@ -7,14 +7,11 @@
 
   <title>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</title>
 
-  <!-- Madrasa Favicon -->
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="shortcut icon" type="image/png" href="logo.png">
 
-  <!-- Bangla Font: SolaimanLipi -->
   <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
 
-  <!-- Arabic Font: Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
@@ -50,15 +47,11 @@
       line-height: 1.7;
     }
 
-    /* Main Madrasa Header */
-
     .site-cover {
       background: #ffffff;
       padding: 0;
       text-align: center;
     }
-
-    /* Identity Background */
 
     .identity-panel {
       background: var(--ocean-blue);
@@ -76,8 +69,6 @@
       position: relative;
       isolation: isolate;
     }
-
-    /* White Panel Behind Logo */
 
     .identity-row::before {
       content: "";
@@ -168,11 +159,9 @@
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 10px;
     }
-
-    /* Navigation */
 
     header {
       background: #fff;
@@ -215,8 +204,6 @@
       color: var(--primary-dark);
     }
 
-    /* Sections */
-
     section {
       max-width: 1120px;
       margin: 0 auto;
@@ -237,8 +224,6 @@
     .section-title p {
       color: var(--muted);
     }
-
-    /* Cards and Grids */
 
     .grid-2 {
       display: grid;
@@ -266,8 +251,6 @@
       font-size: 1.28rem;
     }
 
-    /* Features */
-
     .features {
       list-style: none;
       display: grid;
@@ -283,8 +266,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       font-weight: 500;
     }
-
-    /* Teachers and Staff */
 
     .staff-table-wrap {
       background: #fff;
@@ -361,8 +342,6 @@
       text-align: center;
     }
 
-    /* Admission Form */
-
     form {
       display: grid;
       gap: 14px;
@@ -410,8 +389,6 @@
       color: #161616;
     }
 
-    /* Contact and Footer */
-
     .contact-item {
       margin-bottom: 12px;
     }
@@ -431,8 +408,6 @@
       margin-top: 24px;
     }
 
-    /* Mobile Responsive */
-
     @media (max-width: 650px) {
 
       .identity-panel {
@@ -443,8 +418,6 @@
         grid-template-columns: 1fr 90px 1fr;
         gap: 6px;
       }
-
-      /* Mobile White Logo Panel */
 
       .identity-row::before {
         top: -15px;
@@ -514,8 +487,6 @@
         gap: 3px;
       }
 
-      /* Smaller Phone White Logo Panel */
-
       .identity-row::before {
         width: 78px !important;
         height: 90px;
@@ -580,11 +551,10 @@
 
   </div>
 
-  <!-- Top Bar -->
+  <!-- Top Bar: Address Removed, Phone Kept -->
 
   <div class="topbar">
     <div class="topbar-inner">
-      <span>📍 উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী</span>
       <span>📞 মাওলানা নোমান আল আতিকী, মুহতামিম: 01811-625585</span>
     </div>
   </div>
@@ -593,7 +563,6 @@
 
   <header>
     <div class="nav-wrap">
-
       <nav>
         <a href="#about">পরিচিতি</a>
         <a href="#departments">বিভাগসমূহ</a>
@@ -602,7 +571,6 @@
         <a href="#admission">ভর্তি</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
-
     </div>
   </header>
 
@@ -846,8 +814,6 @@
           </select>
         </div>
 
-        <!-- Dynamic Class Selection -->
-
         <div id="classBox" style="display:none;">
           <label for="className">কাঙ্ক্ষিত জামাত</label>
           <select id="className">
@@ -935,8 +901,6 @@
     const classBox = document.getElementById('classBox');
     const classSelect = document.getElementById('className');
 
-    /* Department-wise Class Options */
-
     const classOptions = {
       "কিতাব বিভাগ": [
         "শরহে বেকায়া",
@@ -956,8 +920,6 @@
         "৪র্থ জামাত"
       ]
     };
-
-    /* Show Class Options According to Department */
 
     deptSelect.addEventListener('change', function () {
 
@@ -991,8 +953,6 @@
       }
 
     });
-
-    /* WhatsApp Admission Form */
 
     form.addEventListener('submit', function (e) {
 
