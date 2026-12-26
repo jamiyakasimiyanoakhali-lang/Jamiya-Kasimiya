@@ -317,7 +317,7 @@
       align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* Notice & Result Lists */
+    /* Notice List */
     .notice-list { display: grid; gap: 14px; }
     .notice-item {
       background: #ffffff; border: 1px solid var(--border);
@@ -326,7 +326,6 @@
       align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    .result-item { border-left-color: var(--primary); }
     .notice-date {
       display: inline-block; background: var(--accent-light);
       color: var(--primary-dark); font-size: 0.85rem; font-weight: 700;
@@ -372,7 +371,7 @@
     }
     .copy-feedback { display: block; margin-top: 8px; font-size: 0.9rem; color: var(--ocean-blue); font-weight: 700; min-height: 22px; }
 
-    /* Staff Table */
+    /* Staff & Result Tables */
     .staff-table-wrap {
       background: #ffffff; border: 1px solid var(--border);
       border-radius: 12px; overflow-x: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
@@ -390,7 +389,7 @@
     .staff-table .serial { width: 55px; }
     .staff-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
-    /* Admission Form */
+    /* Form Controls */
     .form-group { margin-bottom: 15px; min-width: 0; }
     .form-group label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 5px; }
     .form-section-title {
@@ -412,12 +411,14 @@
       border: 1px solid var(--border); border-radius: 10px; margin-bottom: 15px;
     }
     .form-card label { display: block; margin-bottom: 5px; }
-    form input, form select, form textarea {
+    form input, form select, form textarea,
+    #results input, #results select {
       width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
       border-radius: 8px; font-family: inherit; font-size: 1rem;
       background: #ffffff; color: var(--text);
     }
-    form input:focus, form select:focus, form textarea:focus {
+    form input:focus, form select:focus, form textarea:focus,
+    #results input:focus, #results select:focus {
       outline: 2px solid rgba(0,119,182,0.2); border-color: var(--primary);
     }
 
@@ -574,7 +575,7 @@
   </header>
 
   <main>
-    <!-- Home (Default Landing View) -->
+    <!-- Home -->
     <section id="home" class="page-section active">
       <div class="section-title">
         <h2>স্বাগতম</h2>
@@ -602,7 +603,7 @@
         </a>
         <a class="quick-card" href="#results" data-tab="results">
           <strong>📄 পরীক্ষার ফলাফল</strong>
-          <span>জামাত ও বিভাগভিত্তিক ফলাফল</span>
+          <span>জামাত ও রোলভিত্তিক মার্কশিট</span>
         </a>
         <a class="quick-card" href="#donation" data-tab="donation">
           <strong>🤲 অনুদান</strong>
@@ -690,17 +691,48 @@
     <section id="results" class="page-section">
       <div class="section-title">
         <h2>পরীক্ষার ফলাফল</h2>
-        <p>কিতাব, হিফজ, নাজেরা ও নূরানী বিভাগের পরীক্ষার ফলাফল ও মেধাতালিকা</p>
+        <p>১৪৪৭-৪৮ হি. ২য় সাময়িক পরীক্ষা — জামাতভিত্তিক তালিকা বা রোল/নাম দিয়ে নিজের ফলাফল দেখুন</p>
       </div>
 
-      <div id="resultList" class="notice-list">
-        <div class="notice-item result-item">
-          <div>
-            <span class="notice-date">লোড হচ্ছে</span>
-            <h4>পরীক্ষার ফলাফল আপডেট হচ্ছে...</h4>
-            <p>অনুগ্রহ করে অপেক্ষা করুন।</p>
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="resJamat">জামাত নির্বাচন করুন</label>
+            <select id="resJamat">
+              <option value="">সব জামাত</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="resSearch">রোল নম্বর বা শিক্ষার্থীর নাম</label>
+            <input type="text" id="resSearch" placeholder="যেমন: 1, أكرم, রাহাত" />
           </div>
         </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <span id="resSummary" style="color:var(--muted); font-size:0.95rem;"></span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-sm" id="resReset">রিসেট</button>
+            <button type="button" class="btn-sm" style="background:var(--accent); color:#161616;" onclick="window.print()">প্রিন্ট / PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="studentResultCard" class="card" style="display:none; margin-bottom:20px; border-left:5px solid var(--accent);"></div>
+
+      <div class="staff-table-wrap">
+        <table class="staff-table" style="min-width: 720px;">
+          <thead>
+            <tr>
+              <th>রোল</th>
+              <th>নাম</th>
+              <th>জামাত</th>
+              <th>মোট</th>
+              <th>গড়</th>
+              <th>তাকদির / বিভাগ</th>
+              <th>বিস্তারিত</th>
+            </tr>
+          </thead>
+          <tbody id="resultTableBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -1198,9 +1230,8 @@
       }
     }
 
-    // ১. আলাদা Google Sheet CSV থেকে নোটিশ বোর্ড ও পরীক্ষার ফলাফল লোড
+    // ১. Google Sheet CSV থেকে নোটিশ বোর্ড লোড
     const NOTICE_SHEET_CSV_URL = "";
-    const RESULT_SHEET_CSV_URL = "";
 
     const fallbackNotices = [
       {
@@ -1209,16 +1240,6 @@
         desc: "নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগে নতুন শিক্ষার্থী ভর্তি চলছে।",
         linkText: "আবেদন ফরম",
         linkUrl: "#admission"
-      }
-    ];
-
-    const fallbackResults = [
-      {
-        date: "সর্বশেষ",
-        title: "পরীক্ষার ফলাফল শিগগিরই প্রকাশিত হবে",
-        desc: "ফলাফল প্রকাশিত হলে এখানে জামাত ও বিভাগভিত্তিক তালিকা বা লিংক যুক্ত করা হবে।",
-        linkText: "",
-        linkUrl: ""
       }
     ];
 
@@ -1239,13 +1260,13 @@
       return result;
     }
 
-    function renderBoardList(containerId, items, extraClass = "") {
+    function renderBoardList(containerId, items) {
       const listEl = document.getElementById(containerId);
       if (!listEl) return;
       listEl.innerHTML = "";
       items.forEach(function (n) {
         const item = document.createElement("div");
-        item.className = "notice-item" + (extraClass ? " " + extraClass : "");
+        item.className = "notice-item";
         const safeUrl = (n.linkUrl || "").trim();
         const isExternal = /^https?:\/\//i.test(safeUrl);
         const isInternalTab = safeUrl.startsWith("#");
@@ -1265,10 +1286,10 @@
       });
     }
 
-    async function loadCsvBoard(csvUrl, containerId, fallbackItems, extraClass = "") {
-      if (!csvUrl) { renderBoardList(containerId, fallbackItems, extraClass); return; }
+    async function loadNotices() {
+      if (!NOTICE_SHEET_CSV_URL) { renderBoardList("noticeList", fallbackNotices); return; }
       try {
-        const res = await fetch(csvUrl);
+        const res = await fetch(NOTICE_SHEET_CSV_URL);
         if (!res.ok) throw new Error("Sheet fetch failed");
         const csvText = await res.text();
         const rows = csvText.split(/\r?\n/).filter(Boolean);
@@ -1276,14 +1297,12 @@
           const [date, title, desc, linkText, linkUrl] = parseCsvLine(row);
           return { date, title, desc, linkText, linkUrl };
         }).filter(n => n.title || n.desc);
-        renderBoardList(containerId, parsed.length ? parsed : fallbackItems, extraClass);
+        renderBoardList("noticeList", parsed.length ? parsed : fallbackNotices);
       } catch (err) {
-        renderBoardList(containerId, fallbackItems, extraClass);
+        renderBoardList("noticeList", fallbackNotices);
       }
     }
-
-    loadCsvBoard(NOTICE_SHEET_CSV_URL, "noticeList", fallbackNotices, "");
-    loadCsvBoard(RESULT_SHEET_CSV_URL, "resultList", fallbackResults, "result-item");
+    loadNotices();
 
     // ২. বিকাশ নম্বর কপি
     function copyText(text, feedbackId) {
@@ -1567,7 +1586,223 @@
       msg.appendChild(link);
       msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+
+    // ৬. পরীক্ষার ফলাফল (নিজেরা আপডেট করতে হলে শুধু EXAM_RESULTS_DATA অংশটি পরিবর্তন করবেন)
+    const EXAM_RESULTS_DATA = [
+      {
+        jamat: "الصف العاشر (দশম)",
+        subjects: ["شرح الجامي", "كنز الدقائق", "نور الأنوار", "ترجمة القرآن الكريم", "شرح التهذيب", "دروس البلاغة", "القراءة الممتعة"],
+        students: [
+          { roll: "1", name: "أكرم حسين", marks: ["٩٤","٩٧","٩٧","٨٨","٩٠","٩٩","٩٢"], total: "٦٥٧", avg: "٩٣.٨٦", grade: "ممتاز" },
+          { roll: "2", name: "زبير أحمد تميم", marks: ["٩٠","٩٣","٩٠","٩٥","٩٤","٩٨","٩٤"], total: "٦٥٤", avg: "٩٣.٤٣", grade: "ممتاز" },
+          { roll: "3", name: "يعقوب بن إبراهيم", marks: ["٩٢","٧٩","٩٤","٩٦","٩٠","١٠٠","٩٨"], total: "٦٤٩", avg: "٩٢.٧١", grade: "ممتاز" },
+          { roll: "4", name: "محمد نعيم صديق", marks: ["٧٢","٩٢","٨٥","٨٨","٨٥","٩٨","٩٦"], total: "٦١٦", avg: "٨٨", grade: "ممتاز" },
+          { roll: "5", name: "جهاد حسين", marks: ["٦٥","٧٧","٥٠","٥٧","٨٠","٨٧","٨٥"], total: "٥٠١", avg: "٧١.٥٧", grade: "جيد جدا" },
+          { roll: "6", name: "مطهر حسين حميم", marks: ["٦١","٤١","٦٥","٦٧","٦٠","٩٤","٩٠"], total: "٤٧٨", avg: "٦٨.٢٩", grade: "جيد جدا" },
+          { roll: "7", name: "نور الدين فيصل", marks: ["٥٠","٦٢","٣٩","٥٠","٥٣","٨٠","٤١"], total: "٣٧٥", avg: "٥٣.٥٧", grade: "جيد" },
+          { roll: "8", name: "شكيل أحمد", marks: ["=","=","=","=","=","=","="], total: "=", avg: "=", grade: "—" }
+        ]
+      },
+      {
+        jamat: "الصف التاسع (নবম)",
+        subjects: ["الكافية", "مشكاة الآثار وتعليم المتعلم", "أصول الشاشي", "مختصر القدوري", "المرقاة", "ترجمة القرآن الكريم", "خلافت بنو أمية", "نفحة الأدب"],
+        students: [
+          { roll: "1", name: "محمد أنس", marks: ["٩٦","٨٠","٩٢","٩٣","٩٥","٨٧","٩٨","١٠٠"], total: "٧٤١", avg: "٩٢.٦٣", grade: "ممتاز" },
+          { roll: "2", name: "تحسن اسلام", marks: ["٩٣","٧٩","٩٤","٩٦","٦٦","٨٦","٩٧","٩٩"], total: "٧١٠", avg: "٨٨.٧٥", grade: "ممتاز" },
+          { roll: "3", name: "رضوان الباري", marks: ["٨٨","٩٠","٨٨","٨٠","٦٥","٩٠","٩٨","٩١"], total: "٦٩٠", avg: "٨٦.٢٥", grade: "ممتاز" },
+          { roll: "4", name: "رفيق الاسلام", marks: ["٧٨","٧٩","٨٦","٨١","٧٥","٨٠","٩٠","٩٦"], total: "٦٦٥", avg: "٨٣.١٣", grade: "ممتاز" },
+          { roll: "5", name: "تنوير حسين", marks: ["٧٠","٧١","٦٣","٦٢","٥٧","٦٨","٨١","٩٧"], total: "٥٦٩", avg: "٧١.١٣", grade: "جيد جدا" },
+          { roll: "6", name: "ياسين عرفات", marks: ["٣٧","٣٥","٦٥","٤٣","٤٢","٦٨","٧٠","٧٥"], total: "٤٣٥", avg: "٥٤.٣٨", grade: "جيد" },
+          { roll: "7", name: "أبو ذر حذيفة", marks: ["٢٠","٥٨","٤٣","٦٨","٢٥","٦٢","٥٠","٨٨"], total: "٤١٤", avg: "٥١.٧٥", grade: "راسب" }
+        ]
+      },
+      {
+        jamat: "الصف الثامن (অষ্টম)",
+        subjects: ["هداية النحو", "زاد الطالبين", "تيسير المنطق", "كيف نتعلم الإنشاء", "نور الإيضاح", "علم الصيغة", "اللغة الإنكليزية"],
+        students: [
+          { roll: "1", name: "محمد جنيد", marks: ["81","97","57","86","94","86","88"], total: "٥٨٩", avg: "٨٤.١٤", grade: "ممتاز" },
+          { roll: "2", name: "أشفق وحيد", marks: ["70","98","72","87","95","64","94"], total: "٥٨٠", avg: "٨٢.٨٦", grade: "ممتاز" },
+          { roll: "3", name: "فخر الاسلام", marks: ["56","98","60","84","90","51","35"], total: "٤٧٤", avg: "٦٧.٧١", grade: "جيد جدا" }
+        ]
+      },
+      {
+        jamat: "الصف السابع (সপ্তম)",
+        subjects: ["نحو مير", "روضة الأدب", "ما لا بد منه", "شرح مائة عامل", "پنج گنج", "سيرة خاتم الأنبياء", "گلستاں"],
+        students: [
+          { roll: "1", name: "حمد الله", marks: ["٩٢","٩٩","٧٩","٨٦","٩٦","٩٧","٨٠"], total: "٦٢٩", avg: "٨٩.٨٦", grade: "ممتاز" },
+          { roll: "2", name: "عريف الاسلام", marks: ["٩٨","١٠٠","٨٥","٨٩","٦٣","٩٧","٧٠"], total: "٦٠٢", avg: "٨٦.٠٠", grade: "ممتاز" },
+          { roll: "3", name: "منهاج الحق", marks: ["٩٤","٩٩","٨٨","٨٢","٧٣","٩٩","٦٣"], total: "٥٩٨", avg: "٨٥.٤٣", grade: "ممتاز" },
+          { roll: "4", name: "تهذيب الإسلام طائف", marks: ["١٨","٨٥","٢٩","٢٦","٢٣","٩٤","٣٠"], total: "٣٠٥", avg: "٤٣.٥٧", grade: "راسب" },
+          { roll: "5", name: "محمد الله عتيقي", marks: ["١٠","٥٣","٥","٨","٣٥","٦","١٥"], total: "١٣٢", avg: "١٨.٨٦", grade: "راسب" },
+          { roll: "6", name: "عبد المؤمن", marks: ["=","=","=","=","=","=","="], total: "=", avg: "=", grade: "—" }
+        ]
+      },
+      {
+        jamat: "الصف السادس (ষষ্ঠ)",
+        subjects: ["ميزان الصرف", "باكورة الأدب", "الطريق إلى العربية جـ2", "بهشتي گوهر", "اللغة الإنكليزية", "حفظ القرآن الكريم"],
+        students: [
+          { roll: "1", name: "شميم حسين", marks: ["١٠٠","١٠٠","٩٨","١٠٠","٩٩","٩٥"], total: "٥٩٢", avg: "٩٨.٦٧", grade: "ممتاز" },
+          { roll: "2", name: "زاهد الإسلام جهاد", marks: ["٩٩","١٠٠","٩٥","94","٩٦","٨٨"], total: "572", avg: "٩5.3٣", grade: "ممتاز" },
+          { roll: "3", name: "عمر فاروق", marks: ["٩٢","١٠٠","٩٤","١٠٠","٨٥","٩٨"], total: "٥٦٩", avg: "٩٤.٨٣", grade: "ممتاز" },
+          { roll: "4", name: "عبد العزيز منعيم", marks: ["١٠٠","٩٧","٨٩","٩٢","٩٥","٧٦"], total: "٥٤٩", avg: "٩١.٥٠", grade: "ممتاز" },
+          { roll: "5", name: "كوثر أحمد رقيب", marks: ["٧٥","٩٦","٩٦","٨٥","٨٠","٩٨"], total: "٥٣٠", avg: "٨٨.٣٣", grade: "ممتاز" },
+          { roll: "6", name: "محمود الحسن جنيد", marks: ["٩٣","٩٥","٨٢","٩٥","٧٥","٨٠"], total: "٥٢٠", avg: "٨٦.٦٧", grade: "ممتاز" },
+          { roll: "7", name: "توحيد الإسلام", marks: ["٧٩","٩٢","٧٠","٦٧","٦٢","٩٤"], total: "٤٦٤", avg: "٧٧.٣٣", grade: "جيد جدا" },
+          { roll: "8", name: "منهاج بن جمال", marks: ["٥٤","٥٢","٣٥","٤٧","١٨","٩٣"], total: "٢٩٩", avg: "٤٩.٨٣", grade: "جيد" },
+          { roll: "9", name: "أبو رافع محمد حميد", marks: ["١٤","٤٥","٤١","٦١","١١","٤٠"], total: "٢١٢", avg: "٣٥.٣٣", grade: "راسب" }
+        ]
+      },
+      {
+        jamat: "খুসুসী (১–৪৪)",
+        subjects: ["তা’লীমুল ইসলাম-১", "এসো আরবি শিখি-১", "উর্দূ কা কায়েদা", "তাইসীরুল মুবতাদি", "সহজ ইংরেজী", "অংক", "হাতের লেখা", "কুরআন তিলাওয়াত"],
+        students: [
+          { roll: "১", name: "রাহাত হোসেন", marks: ["৯৮","৯৯","১০০","৯৬","৯৯","১০০","৯৮","৯৯"], total: "৭৮৯", avg: "৯৮.৬৩", grade: "মুমতাজ" },
+          { roll: "২", name: "শাহাদাত বিন মাহিম", marks: ["৯৪","৯৮","১০০","৯৮","৯৮","৯৬","৮৫","৯৮"], total: "৭৬৭", avg: "৯৫.৮৮", grade: "মুমতাজ" },
+          { roll: "৩", name: "আতিকুল ইসলাম", marks: ["৮৫","৯৯","১০০","৯৮","৯৯","১০০","৯৬","৮৮"], total: "৭৬৫", avg: "৯৫.৬৩", grade: "মুমতাজ" },
+          { roll: "৪", name: "তানভীর", marks: ["৯৭","৯৪","৯৯","১০০","১০০","১০০","৮৫","৮৭"], total: "৭৬২", avg: "৯৫.২৫", grade: "মুমতাজ" },
+          { roll: "৫", name: "নাজিম উদ্দিন", marks: ["৮৩","৯৫","৯৮","১০০","৯৫","১০০","৯২","৯৪"], total: "৭৫৭", avg: "৯৪.৬৩", grade: "মুমতাজ" },
+          { roll: "৬", name: "আবরারুল হক", marks: ["৯৩","৯৫","১০০","৮৯","৯৯","৯৬","৯৮","৮২"], total: "৭৫২", avg: "৯৪.০০", grade: "মুমতাজ" },
+          { roll: "৭", name: "নাদিম সিদ্দীক", marks: ["৯৩","৯৮","৯৭","৯১","৯৭","৮৪","৯৬","৮৫"], total: "৭৪১", avg: "৯২.৬৩", grade: "মুমতাজ" },
+          { roll: "৮", name: "মাছউদুর রহমান", marks: ["৮৯","৮৬","৯৮","৯০","৯৩","৮৬","৮৫","৯০"], total: "৭১৭", avg: "৮৯.৬৩", grade: "মুমতাজ" },
+          { roll: "৯", name: "আব্দুল আজিজ", marks: ["৯২","৮২","৯৭","১০০","৯৭","৯৪","৮০","৭০"], total: "৭১২", avg: "৮৯.০০", grade: "মুমতাজ" },
+          { roll: "১০", name: "সাইফ উদ্দিন", marks: ["৭৩","৮৪","৯৫","৯৯","৯৫","১০০","৮০","৮২"], total: "৭০৮", avg: "৮৮.৫০", grade: "মুমতাজ" },
+          { roll: "১১", name: "ফাহাদ বিন ওয়াক্কাস", marks: ["৬২","৮৪","৯৩","৯৬","৯৬","৯০","৯০","৯৭"], total: "৭০৮", avg: "৮৮.৫০", grade: "মুমতাজ" },
+          { roll: "১২", name: "তামীম বিন রাসেল", marks: ["৯৪","৭৩","৯৯","৯৬","৮৩","৭০","৯৫","৯৫"], total: "৭০৫", avg: "৮৮.১৩", grade: "মুমতাজ" },
+          { roll: "১৩", name: "মিনহাজ হোঃ সাহেদ", marks: ["৭৫","৮৬","১০০","৯৮","৯৮","৬৬","৮৫","৯০"], total: "৬৯৮", avg: "৮৭.২৫", grade: "মুমতাজ" },
+          { roll: "১৪", name: "মু. আলী আফিফ", marks: ["৬৪","৮৫","১০০","১০০","৮০","১০০","৭৫","৯০"], total: "৬৯৪", avg: "৮৬.৭৫", grade: "মুমতাজ" },
+          { roll: "১৫", name: "খুবাইব আতিকী", marks: ["৭৭","৭৭","৯৫","৯৭","৭৯","৮৮","৯৫","৮৫"], total: "৬৯৩", avg: "৮৬.৬৩", grade: "মুমতাজ" },
+          { roll: "১৬", name: "মুহাম্মদ বায়েজিদ", marks: ["৮৯","৮৮","৯৫","১০০","৫২","৮৬","৯০","৮২"], total: "৬৮২", avg: "৮৫.২৫", grade: "মুমতাজ" },
+          { roll: "১৭", name: "শাহাদাত হোসাইন", marks: ["৭৪","৯৫","৮২","১০০","৯৮","৭৬","৮৫","৬০"], total: "৬৭০", avg: "৮৩.৭৫", grade: "মুমতাজ" },
+          { roll: "১৮", name: "মাজহারুল ইসলাম", marks: ["৭৭","৭০","৯৫","৯৩","৮৭","৭৬","৮০","৯২"], total: "৬৭০", avg: "৮৩.৭৫", grade: "মুমতাজ" },
+          { roll: "১৯", name: "মুঈনুল হাসান", marks: ["৭০","৭৮","৭০","৮৪","৯৩","১০০","৬০","৮৯"], total: "৬৪৪", avg: "৮০.৫০", grade: "মুমতাজ" },
+          { roll: "২০", name: "রায়হান", marks: ["৭৮","৭২","৮১","৮৮","৮৪","৮৪","৭৫","৮০"], total: "৬৪২", avg: "৮০.২৫", grade: "মুমতাজ" },
+          { roll: "২১", name: "তামিম বিন জসিম", marks: ["৬৫","৭৮","৮৮","৮৯","৮৫","৭৬","৯০","৬০"], total: "৬৩১", avg: "৭৮.৮৮", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২২", name: "ইউসুফ বিন নুরুন্নবী", marks: ["৮০","৮৮","৮০","৯৭","৭২","৬৩","৬৫","৮৬"], total: "৬৩১", avg: "৭৮.৮৮", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৩", name: "ইয়ামীন সাজ্জাদ", marks: ["৫৫","৭৫","৮৫","৯১","৭০","৭০","৮৫","৮৫"], total: "৬১৬", avg: "৭৭.০০", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৪", name: "আবু শাকের রায়হান", marks: ["৮৫","৭৯","৮৬","৮৩","৮৫","৯৪","৩৫","৬৮"], total: "৬১৫", avg: "৭৬.৮৮", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৫", name: "আশরাফ আলী", marks: ["৫২","৮২","৯৭","৮৬","৫০","৬৬","৯০","৯২"], total: "৬১৫", avg: "৭৬.৮৮", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৬", name: "মুহাম্মাদ আরশাদ", marks: ["৬৩","৬৬","৮২","৯১","৬২","৮৮","৮৫","৬৫"], total: "৬০২", avg: "৭৫.২৫", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৭", name: "নূর উদ্দিন", marks: ["৬৭","৬৮","৮০","৮৪","৭৩","৭২","৭৯","৬৫"], total: "৫৮৮", avg: "৭৩.৫০", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৮", name: "তাহানুর রহমান", marks: ["৬১","৮৩","৬৪","৮১","৮০","৭৮","৫০","৮০"], total: "৫৭৭", avg: "৭২.১৩", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "২৯", name: "তামিম ইস. জিহাদ", marks: ["৬৫","৭০","৭০","৯২","৭২","৫৯","৫৫","৭৮"], total: "৫৬১", avg: "৭০.১৩", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "৩০", name: "হাবিবুল্লাহ", marks: ["৬৮","৬১","৯২","৯১","৫২","৭৪","৩৫","৮০"], total: "৫৫৩", avg: "৬৯.১৩", grade: "জায়্যিদ জিদ্দান" },
+          { roll: "৩১", name: "খালেদ সাইফুল্লাহ", marks: ["৫১","৫৫","৫৩","৭৫","৮৯","৫১","৪০","৭৮"], total: "৪৯২", avg: "৬১.৫০", grade: "জায়্যিদ" },
+          { roll: "৩২", name: "জুনাইদ বিন জসিম", marks: ["৫৫","৬৬","৭৭","৬১","৫২","৩৫","৪৫","৭৯"], total: "৪৭০", avg: "৫৮.৭৫", grade: "জায়্যিদ" },
+          { roll: "৩৩", name: "মুহাম্মাদ ফারহান", marks: ["৪৫","৪০","৬৮","৪৩","৩৭","৭৩","৮০","৭২"], total: "৪৫৮", avg: "৫৭.২৫", grade: "জায়্যিদ" },
+          { roll: "৩৪", name: "তাছনীম মাহদী", marks: ["৪৪","৪০","৫৮","৫১","৪৫","৭১","৬০","৮০"], total: "৪৪৯", avg: "৫৬.১৩", grade: "জায়্যিদ" },
+          { roll: "৩৫", name: "শাহাদাত বিন আ. মান্নান", marks: ["৫৯","৩০","৭৮","৬৩","২৪","৪২","৬০","৮০"], total: "৪৩৬", avg: "৫৪.৫০", grade: "রাসেব" },
+          { roll: "৩৬", name: "ইউছুফ বিন রফিক", marks: ["২৫","৩৫","৮৪","৫০","৩৯","৪২","৮০","৭৫"], total: "৪৩০", avg: "৫৩.৭৫", grade: "জায়্যিদ" },
+          { roll: "৩৭", name: "ইয়ামিন হোসেন", marks: ["৫৭","৩২","৪০","২৩","৩৭","৭২","৮০","৮৯"], total: "৪৩০", avg: "৫৩.৭৫", grade: "রাসেব" },
+          { roll: "৩৮", name: "মুহাম্মদুল্লাহ", marks: ["৫৬","২২","৭৪","০","৩৭","৪২","৬৫","৭৪"], total: "৩৭০", avg: "৪৬.২৫", grade: "রাসেব" },
+          { roll: "৩৯", name: "জুনাইদ বিন দিলাওয়ার", marks: ["৩৩","২০","৮০","০","০","৯৬","৫০","৭৫"], total: "৩৫৪", avg: "৪৪.২৫", grade: "রাসেব" },
+          { roll: "৪০", name: "আজিজুল হক", marks: ["৩৩","২০","২৬","৬২","১২","২২","৪০","৭০"], total: "২৮৫", avg: "৩৫.৬৩", grade: "রাসেব" },
+          { roll: "৪১", name: "সালমান ফারসী", marks: ["৩৩","২০","৫০","০","১১","৯","৪০","৮২"], total: "২৪৫", avg: "৩০.৬৩", grade: "রাসেব" },
+          { roll: "৪২", name: "হাবিবুর রহমান", marks: ["৬","২০","৫","০","৩৬","৫৪","৩০","৪৫"], total: "১৯৬", avg: "২৪.৫০", grade: "রাসেব" },
+          { roll: "৪৩", name: "হাসান মাহমুদ", marks: ["৪৯","২০","=","২২","=","৩৫","৪০","="], total: "১৬৬", avg: "৩৩.২০", grade: "রাসেব" },
+          { roll: "৪৪", name: "জুনাইদ আল হাবীব", marks: ["৪৮","=","=","=","=","=","=","="], total: "৪৮", avg: "৪৮.০০", grade: "—" }
+        ]
+      }
+    ];
+
+    (function initExamResults() {
+      const jamatSel = document.getElementById("resJamat");
+      const searchInp = document.getElementById("resSearch");
+      const resetBtn = document.getElementById("resReset");
+      const cardEl = document.getElementById("studentResultCard");
+      const tbody = document.getElementById("resultTableBody");
+      const summaryEl = document.getElementById("resSummary");
+      if (!jamatSel || !searchInp || !tbody) return;
+
+      EXAM_RESULTS_DATA.forEach(group => {
+        const opt = document.createElement("option");
+        opt.value = group.jamat;
+        opt.textContent = group.jamat;
+        jamatSel.appendChild(opt);
+      });
+
+      function toAsciiDigits(str) {
+        return String(str || "")
+          .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
+          .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 2432))
+          .trim()
+          .toLowerCase();
+      }
+
+      function flatEntries() {
+        const list = [];
+        EXAM_RESULTS_DATA.forEach(group => {
+          group.students.forEach(st => {
+            list.push({ ...st, jamat: group.jamat, subjects: group.subjects });
+          });
+        });
+        return list;
+      }
+
+      function renderStudentCard(entry) {
+        const rows = entry.subjects.map((sub, i) => `<li><strong>${sub}:</strong> ${entry.marks[i] ?? "—"}</li>`).join("");
+        cardEl.style.display = "block";
+        cardEl.innerHTML = `
+          <span class="notice-date">ব্যক্তিগত মার্কশিট • ${entry.jamat}</span>
+          <h3 style="margin-top:6px;">${entry.name} (রোল: ${entry.roll})</h3>
+          <p><strong>মোট নম্বর:</strong> ${entry.total} | <strong>গড়:</strong> ${entry.avg} | <strong>তাকদির:</strong> ${entry.grade}</p>
+          <ul style="columns:2; gap:14px; padding-left:18px; margin-top:10px; list-style:disc;">${rows}</ul>
+        `;
+      }
+
+      function renderTable(selectedEntry = null) {
+        const jamatVal = jamatSel.value;
+        const q = toAsciiDigits(searchInp.value);
+
+        const matches = flatEntries().filter(item => {
+          const okJamat = !jamatVal || item.jamat === jamatVal;
+          const okQ = !q || toAsciiDigits(item.roll).includes(q) || toAsciiDigits(item.name).includes(q);
+          return okJamat && okQ;
+        });
+
+        const exactRoll = q ? matches.find(m => toAsciiDigits(m.roll) === q) : null;
+        const cardTarget = selectedEntry || exactRoll || (q && matches.length === 1 ? matches[0] : null);
+
+        if (cardTarget) renderStudentCard(cardTarget);
+        else cardEl.style.display = "none";
+
+        summaryEl.textContent = `মোট শিক্ষার্থী: ${matches.length} জন (ক্লিক করলে বিস্তারিত মার্কশিট দেখা যাবে)`;
+        tbody.innerHTML = matches.length
+          ? matches.map((m, idx) => `
+              <tr style="cursor:pointer;" data-res-idx="${idx}">
+                <td>${m.roll}</td>
+                <td class="staff-name">${m.name}</td>
+                <td>${m.jamat}</td>
+                <td>${m.total}</td>
+                <td>${m.avg}</td>
+                <td>${m.grade}</td>
+                <td><button type="button" class="btn-sm" data-open-card="${idx}">মার্কশিট</button></td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="7" style="padding:20px; color:var(--muted);">কোনো ফলাফল পাওয়া যায়নি।</td></tr>`;
+
+        tbody.querySelectorAll("[data-open-card], tr[data-res-idx]").forEach(el => {
+          el.addEventListener("click", function () {
+            const idx = Number(this.dataset.openCard ?? this.dataset.resIdx);
+            if (matches[idx]) {
+              renderStudentCard(matches[idx]);
+              cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+          });
+        });
+      }
+
+      jamatSel.addEventListener("change", () => renderTable());
+      searchInp.addEventListener("input", () => renderTable());
+      resetBtn.addEventListener("click", () => {
+        jamatSel.value = "";
+        searchInp.value = "";
+        renderTable();
+      });
+
+      renderTable();
+    })();
   </script>
 
 </body>
 </html>
+```[cite: 5]
