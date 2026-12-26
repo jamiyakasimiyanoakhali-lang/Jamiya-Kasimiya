@@ -51,6 +51,11 @@
       "addressLocality": "বেগমগঞ্জ",
       "addressRegion": "নোয়াখালী",
       "addressCountry": "BD"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 22.9460859,
+      "longitude": 91.083067
     }
   }
   </script>
@@ -236,7 +241,7 @@
     nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     nav a {
       text-decoration: none; color: var(--text); font-weight: 600;
-      font-size: 0.98rem; padding: 6px 12px; border-radius: 8px; transition: 0.2s;
+      font-size: 0.96rem; padding: 6px 11px; border-radius: 8px; transition: 0.2s;
       border: 1px solid transparent;
     }
     nav a:hover { background: var(--accent-light); color: var(--primary-dark); }
@@ -251,7 +256,7 @@
     .section-title p { color: var(--muted); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
@@ -312,7 +317,7 @@
       align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* Notice Board */
+    /* Notice & Result Lists */
     .notice-list { display: grid; gap: 14px; }
     .notice-item {
       background: #ffffff; border: 1px solid var(--border);
@@ -321,6 +326,7 @@
       align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
+    .result-item { border-left-color: var(--primary); }
     .notice-date {
       display: inline-block; background: var(--accent-light);
       color: var(--primary-dark); font-size: 0.85rem; font-weight: 700;
@@ -451,7 +457,7 @@
       margin-top: 20px; border-radius: 14px; overflow: hidden;
       border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
-    .map-wrap iframe { width: 100%; height: 340px; border: 0; display: block; }
+    .map-wrap iframe { width: 100%; height: 420px; border: 0; display: block; }
 
     footer { background: var(--primary-dark); color: #e2ece6; text-align: center; padding: 28px 16px; margin-top: 24px; }
 
@@ -479,6 +485,7 @@
       .form-grid .full-width { grid-column: auto; }
       .form-card { padding: 13px; }
       section.page-section { padding: 32px 13px 44px; }
+      .map-wrap iframe { height: 320px; }
     }
     @media (max-width: 380px) {
       .identity-row { grid-template-columns: 1fr 75px 1fr; gap: 3px; }
@@ -554,7 +561,8 @@
       <nav id="mainNav">
         <a href="#home" data-tab="home" class="active">মূল পাতা</a>
         <a href="#about" data-tab="about">পরিচিতি</a>
-        <a href="#notices" data-tab="notices">নোটিশ ও ফলাফল</a>
+        <a href="#notices" data-tab="notices">নোটিশ বোর্ড</a>
+        <a href="#results" data-tab="results">পরীক্ষার ফলাফল</a>
         <a href="#departments" data-tab="departments">বিভাগসমূহ</a>
         <a href="#features" data-tab="features">বৈশিষ্ট্য</a>
         <a href="#staff" data-tab="staff">শিক্ষক ও কর্মকর্তা</a>
@@ -585,20 +593,20 @@
 
       <div class="grid-4" style="margin-bottom: 28px;">
         <a class="quick-card" href="#admission" data-tab="admission">
-          <strong> অনলাইন ভর্তি</strong>
+          <strong>📝 অনলাইন ভর্তি</strong>
           <span>ভর্তির আবেদন ফরম ও অঙ্গীকারনামা</span>
         </a>
         <a class="quick-card" href="#notices" data-tab="notices">
-          <strong>📌 নোটিশ ও ফলাফল</strong>
-          <span>ভর্তি বিজ্ঞপ্তি ও পরীক্ষার ঘোষণা</span>
+          <strong>📌 নোটিশ বোর্ড</strong>
+          <span>ভর্তি বিজ্ঞপ্তি ও ছুটির ঘোষণা</span>
+        </a>
+        <a class="quick-card" href="#results" data-tab="results">
+          <strong>📄 পরীক্ষার ফলাফল</strong>
+          <span>জামাত ও বিভাগভিত্তিক ফলাফল</span>
         </a>
         <a class="quick-card" href="#donation" data-tab="donation">
-          <strong> অনুদান</strong>
+          <strong>🤲 অনুদান</strong>
           <span>বিকাশ নম্বর ও তহবিলসমূহ</span>
-        </a>
-        <a class="quick-card" href="#contact" data-tab="contact">
-          <strong>📍 যোগাযোগ ও মানচিত্র</strong>
-          <span>ঠিকানা, ফোন নম্বর ও Google Maps</span>
         </a>
       </div>
 
@@ -640,11 +648,11 @@
       </div>
     </section>
 
-    <!-- Notice Board & Results -->
+    <!-- Notice Board -->
     <section id="notices" class="page-section">
       <div class="section-title">
-        <h2>নোটিশ বোর্ড ও পরীক্ষার ফলাফল</h2>
-        <p>মাদরাসার সাম্প্রতিক ঘোষণা, ছুটির নোটিশ ও পরীক্ষার ফলাফল</p>
+        <h2>নোটিশ বোর্ড</h2>
+        <p>মাদরাসার সাম্প্রতিক ঘোষণা, ভর্তি বিজ্ঞপ্তি ও ছুটির নোটিশ</p>
       </div>
 
       <div class="pinned-poster">
@@ -678,13 +686,31 @@
       </div>
     </section>
 
+    <!-- Exam Results -->
+    <section id="results" class="page-section">
+      <div class="section-title">
+        <h2>পরীক্ষার ফলাফল</h2>
+        <p>কিতাব, হিফজ, নাজেরা ও নূরানী বিভাগের পরীক্ষার ফলাফল ও মেধাতালিকা</p>
+      </div>
+
+      <div id="resultList" class="notice-list">
+        <div class="notice-item result-item">
+          <div>
+            <span class="notice-date">লোড হচ্ছে</span>
+            <h4>পরীক্ষার ফলাফল আপডেট হচ্ছে...</h4>
+            <p>অনুগ্রহ করে অপেক্ষা করুন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Departments -->
     <section id="departments" class="page-section">
       <div class="section-title">
         <h2>বিভাগসমূহ</h2>
         <p>শিক্ষার্থীদের যোগ্যতা ও বয়স অনুযায়ী সুবিন্যস্ত পাঠদান</p>
       </div>
-           <div class="grid-2">
+      <div class="grid-2">
         <div class="card">
           <h3>কিতাব বিভাগ</h3>
           <p>চতুর্থ জামাত থেকে শরহে বেকায়া পর্যন্ত।</p>
@@ -1010,7 +1036,7 @@
             চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ১০০ গজ উত্তরে,<br />
             উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
           </p>
-          <a class="btn-sm" href="https://www.google.com/maps/search/?api=1&query=Uttar+Nazirpur+Chowmuhani+Begumganj+Noakhali" target="_blank" rel="noopener">
+          <a class="btn-sm" href="https://www.google.com/maps/search/?api=1&query=22.9460859,91.083067" target="_blank" rel="noopener">
             Google Maps-এ খুলুন
           </a>
         </div>
@@ -1029,10 +1055,14 @@
 
       <div class="map-wrap">
         <iframe
-          title="মাদরাসার অবস্থান - উত্তর নাজিরপুর, চৌমুহনী, নোয়াখালী"
+          title="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী - অবস্থান"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14696.449748236055!2d91.08306705541995!3d22.946085900000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3754a399dc9d693f%3A0xe01d4430369fecec!2z4Ka24Kau4Ka44KeH4KawIOCmhuCmsuCmvyDgpqbgprDgpqzgp4fgprYg4Ka44Ka-4Ka54KeH4Kas4KeH4KawIOCmqOCngeCmsOCmvuCmqOCngOCnn-CmviDgppXgpr7gppPgpq7gp4Ag4Kau4Ka-4Kam4KeN4Kaw4Ka-4Ka44Ka-!5e0!3m2!1sen!2sbd!4v1798261361241!5m2!1sen!2sbd"
+          width="600"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Uttar%20Nazirpur,%20Chowmuhani,%20Begumganj,%20Noakhali&t=&z=15&ie=UTF8&iwloc=&output=embed">
+          referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
       </div>
     </section>
@@ -1168,8 +1198,10 @@
       }
     }
 
-    // ১. Google Sheet CSV থেকে নোটিশ ও ফলাফল লোড
-    const SHEET_CSV_URL = "";
+    // ১. আলাদা Google Sheet CSV থেকে নোটিশ বোর্ড ও পরীক্ষার ফলাফল লোড
+    const NOTICE_SHEET_CSV_URL = "";
+    const RESULT_SHEET_CSV_URL = "";
+
     const fallbackNotices = [
       {
         date: "চলমান",
@@ -1177,6 +1209,16 @@
         desc: "নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগে নতুন শিক্ষার্থী ভর্তি চলছে।",
         linkText: "আবেদন ফরম",
         linkUrl: "#admission"
+      }
+    ];
+
+    const fallbackResults = [
+      {
+        date: "সর্বশেষ",
+        title: "পরীক্ষার ফলাফল শিগগিরই প্রকাশিত হবে",
+        desc: "ফলাফল প্রকাশিত হলে এখানে জামাত ও বিভাগভিত্তিক তালিকা বা লিংক যুক্ত করা হবে।",
+        linkText: "",
+        linkUrl: ""
       }
     ];
 
@@ -1197,12 +1239,13 @@
       return result;
     }
 
-    function renderNotices(items) {
-      const noticeList = document.getElementById("noticeList");
-      noticeList.innerHTML = "";
+    function renderBoardList(containerId, items, extraClass = "") {
+      const listEl = document.getElementById(containerId);
+      if (!listEl) return;
+      listEl.innerHTML = "";
       items.forEach(function (n) {
         const item = document.createElement("div");
-        item.className = "notice-item";
+        item.className = "notice-item" + (extraClass ? " " + extraClass : "");
         const safeUrl = (n.linkUrl || "").trim();
         const isExternal = /^https?:\/\//i.test(safeUrl);
         const isInternalTab = safeUrl.startsWith("#");
@@ -1212,20 +1255,20 @@
           : "";
         item.innerHTML = `
           <div>
-            <span class="notice-date">${n.date || "নোটিশ"}</span>
+            <span class="notice-date">${n.date || "আপডেট"}</span>
             <h4>${n.title || ""}</h4>
             <p>${n.desc || ""}</p>
           </div>
           ${btnHtml}
         `;
-        noticeList.appendChild(item);
+        listEl.appendChild(item);
       });
     }
 
-    async function loadNoticesFromSheet() {
-      if (!SHEET_CSV_URL) { renderNotices(fallbackNotices); return; }
+    async function loadCsvBoard(csvUrl, containerId, fallbackItems, extraClass = "") {
+      if (!csvUrl) { renderBoardList(containerId, fallbackItems, extraClass); return; }
       try {
-        const res = await fetch(SHEET_CSV_URL);
+        const res = await fetch(csvUrl);
         if (!res.ok) throw new Error("Sheet fetch failed");
         const csvText = await res.text();
         const rows = csvText.split(/\r?\n/).filter(Boolean);
@@ -1233,12 +1276,14 @@
           const [date, title, desc, linkText, linkUrl] = parseCsvLine(row);
           return { date, title, desc, linkText, linkUrl };
         }).filter(n => n.title || n.desc);
-        renderNotices(parsed.length ? parsed : fallbackNotices);
+        renderBoardList(containerId, parsed.length ? parsed : fallbackItems, extraClass);
       } catch (err) {
-        renderNotices(fallbackNotices);
+        renderBoardList(containerId, fallbackItems, extraClass);
       }
     }
-    loadNoticesFromSheet();
+
+    loadCsvBoard(NOTICE_SHEET_CSV_URL, "noticeList", fallbackNotices, "");
+    loadCsvBoard(RESULT_SHEET_CSV_URL, "resultList", fallbackResults, "result-item");
 
     // ২. বিকাশ নম্বর কপি
     function copyText(text, feedbackId) {
@@ -1402,7 +1447,7 @@
     const classSelect = document.getElementById('className');
 
     const classOptions = {
-      "কিতাব বিভাগ": ["শরহে বেকায়া", "শরহে জামী", "কাফিয়া", "হেদায়াতুন্নাহু", "নাহবেমীর", "মিযান", "খুসুসী", "চতুর্থ জামাত"],
+      "কিতাব বিভাগ": ["চতুর্থ জামাত", "খুসুসী", "মিযান", "নাহবেমীর", "হেদায়াতুন্নাহু", "কাফিয়া", "শরহে জামী", "শরহে বেকায়া"],
       "নূরানী বিভাগ": ["১ম জামাত", "২য় জামাত", "৩য় জামাত", "৪র্থ জামাত"]
     };
 
