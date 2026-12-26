@@ -20,7 +20,7 @@
   <meta property="og:description" content="কিতাব, হিফজুল কুরআন, নাজেরা ও নূরানী বিভাগে ভর্তি চলছে।" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jamiyakasimiyanoakhali-lang.github.io/Jamiya-Kasimiya/" />
-  <meta property="og:image" content="https://jamiyakasimiyanoakhali-lang.github.io/Jamiya-Kasimiya/main-banner.jpg" />
+  <meta property="og:image" content="https://jamiyakasimiyanoakhali-lang.github.io/Jamiya-Kasimiya/Gemini_Generated_Image_mvi7wwmvi7wwmvi7.jpg" />
 
   <!-- Website Address -->
   <link rel="canonical" href="https://jamiyakasimiyanoakhali-lang.github.io/Jamiya-Kasimiya/" />
@@ -82,9 +82,7 @@
       flex-direction: column;
     }
 
-    main {
-      flex: 1 0 auto;
-    }
+    main { flex: 1 0 auto; }
 
     section.page-section {
       display: none;
@@ -93,9 +91,7 @@
       padding: 44px 16px 56px;
       animation: fadeTab 0.22s ease;
     }
-    section.page-section.active {
-      display: block;
-    }
+    section.page-section.active { display: block; }
 
     @keyframes fadeTab {
       from { opacity: 0; transform: translateY(6px); }
@@ -136,8 +132,92 @@
       max-width: 1100px; margin: 5px auto 0; color: #ffffff;
       font-size: clamp(0.9rem, 1.5vw, 1.15rem); text-align: center;
     }
-    .main-banner { width: 100%; line-height: 0; }
-    .main-banner img { width: 100%; height: auto; display: block; }
+
+    /* Main Banner Slider */
+    .main-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #0f172a;
+      border-bottom: 3px solid var(--accent);
+    }
+    .banner-track {
+      display: flex;
+      transition: transform 0.55s ease;
+      will-change: transform;
+    }
+    .banner-slide {
+      position: relative;
+      min-width: 100%;
+      aspect-ratio: 16 / 6;
+      max-height: 490px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .banner-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .banner-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 16px 24px;
+      background: linear-gradient(transparent, rgba(2, 30, 44, 0.82));
+      color: #ffffff;
+      text-align: left;
+      pointer-events: none;
+    }
+    .banner-caption strong {
+      display: block;
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.45);
+    }
+    .banner-caption span {
+      font-size: 0.92rem;
+      color: #f6ecd3;
+    }
+    .banner-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: rgba(2, 62, 90, 0.78);
+      color: #ffffff;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: 0.2s;
+    }
+    .banner-btn:hover { background: var(--accent); color: #161616; }
+    .banner-btn.prev { left: 16px; }
+    .banner-btn.next { right: 16px; }
+    .banner-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      gap: 8px;
+    }
+    .banner-dot {
+      width: 11px; height: 11px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .banner-dot.active {
+      width: 28px;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
 
     /* Top Bar & Nav */
     .topbar { background: var(--primary-dark); color: #ffffff; font-size: 0.95rem; padding: 8px 16px; }
@@ -336,21 +416,14 @@
     }
 
     .oath-list {
-      list-style: none;
-      margin: 12px 0 16px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.98rem;
+      list-style: none; margin: 12px 0 16px;
+      display: grid; gap: 8px; font-size: 0.98rem;
     }
     .oath-list li { padding-left: 8px; }
     .oath-sign-row {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-weight: 600;
-      color: var(--primary-dark);
+      margin-top: 12px; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+      font-weight: 600; color: var(--primary-dark);
     }
 
     .form-check { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0 0; line-height: 1.7; }
@@ -391,6 +464,11 @@
       .identity-arabic { font-size: 1.15rem; line-height: 1.7; }
       .identity-bangla { font-size: 1.65rem; margin-top: 10px; line-height: 1.5; }
       .identity-address { font-size: 0.85rem; line-height: 1.6; }
+      .banner-slide { aspect-ratio: 16 / 9; max-height: 290px; }
+      .banner-btn { width: 36px; height: 36px; font-size: 1.1rem; }
+      .banner-btn.prev { left: 8px; }
+      .banner-btn.next { right: 8px; }
+      .banner-caption { padding: 12px 14px 30px; }
       .nav-wrap { flex-direction: column; align-items: center; padding: 10px; }
       nav { justify-content: center; gap: 6px; }
       nav a { font-size: 0.9rem; padding: 5px 10px; }
@@ -426,8 +504,36 @@
       <h1 class="identity-bangla">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</h1>
       <p class="identity-address">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।</p>
     </div>
-    <div class="main-banner">
-      <img src="main-banner.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী" />
+
+    <!-- Main Banner Slider -->
+    <div class="main-banner" id="mainBannerSlider">
+      <div class="banner-track" id="bannerTrack">
+        <div class="banner-slide" onclick="openLightbox('Gemini_Generated_Image_mvi7wwmvi7wwmvi7.jpg', 'শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী - মূল ভবন')">
+          <img src="Gemini_Generated_Image_mvi7wwmvi7wwmvi7.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী ভবন" />
+          <div class="banner-caption">
+            <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
+            <span>ক্যাম্পাস ও সাইনবোর্ড — উত্তর নাজিরপুর, চৌমুহনী, নোয়াখালী</span>
+          </div>
+        </div>
+        <div class="banner-slide" onclick="openLightbox('Gemini_Generated_Image_k8l51rk8l51rk8l5.jpg', 'মাদরাসার নির্মাণাধীন দ্বিতল ভবন')">
+          <img src="Gemini_Generated_Image_k8l51rk8l51rk8l5.jpg" alt="মাদরাসার নির্মাণাধীন ভবন" />
+          <div class="banner-caption">
+            <strong>নির্মাণাধীন ভবন ও সম্প্রসারণ প্রকল্প</strong>
+            <span>দ্বীনি শিক্ষার প্রসারে আপনাদের দোয়া ও সহযোগিতা কাম্য</span>
+          </div>
+        </div>
+        <div class="banner-slide" onclick="openLightbox('main-banner.jpg', 'শমশের আলী জামিয়া কাসিমিয়া ব্যানার')">
+          <img src="main-banner.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া ব্যানার" />
+          <div class="banner-caption">
+            <strong>নতুন শিক্ষাবর্ষে ভর্তি চলছে</strong>
+            <span>নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগ</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="banner-btn prev" id="prevSlide" aria-label="আগের ছবি">&#10094;</button>
+      <button type="button" class="banner-btn next" id="nextSlide" aria-label="পরের ছবি">&#10095;</button>
+      <div class="banner-dots" id="bannerDots"></div>
     </div>
   </div>
 
@@ -948,6 +1054,66 @@
 
   <!-- JavaScript -->
   <script>
+    // ০. মেইন ব্যানার স্লাইডার
+    (function initBannerSlider() {
+      const slider = document.getElementById("mainBannerSlider");
+      const track = document.getElementById("bannerTrack");
+      const dotsWrap = document.getElementById("bannerDots");
+      const prevBtn = document.getElementById("prevSlide");
+      const nextBtn = document.getElementById("nextSlide");
+      if (!slider || !track || !dotsWrap) return;
+
+      const totalSlides = track.children.length;
+      let currentIndex = 0;
+      let timerId = null;
+
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "banner-dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "স্লাইড " + (i + 1));
+        dot.addEventListener("click", function (e) {
+          e.stopPropagation();
+          goToSlide(i);
+        });
+        dotsWrap.appendChild(dot);
+      }
+
+      const dots = Array.from(dotsWrap.children);
+
+      function goToSlide(index) {
+        currentIndex = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((d, idx) => d.classList.toggle("active", idx === currentIndex));
+      }
+
+      function startAuto() {
+        stopAuto();
+        timerId = setInterval(() => goToSlide(currentIndex + 1), 5000);
+      }
+
+      function stopAuto() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+      }
+
+      prevBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        goToSlide(currentIndex - 1);
+        startAuto();
+      });
+
+      nextBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        goToSlide(currentIndex + 1);
+        startAuto();
+      });
+
+      slider.addEventListener("mouseenter", stopAuto);
+      slider.addEventListener("mouseleave", startAuto);
+      startAuto();
+    })();
+
+    // ট্যাব সুইচার
     const sections = document.querySelectorAll("section.page-section");
     const navLinks = document.querySelectorAll("#mainNav a[data-tab]");
 
@@ -955,13 +1121,8 @@
       const validIds = Array.from(sections).map(s => s.id);
       const targetId = validIds.includes(tabId) ? tabId : "home";
 
-      sections.forEach(sec => {
-        sec.classList.toggle("active", sec.id === targetId);
-      });
-
-      navLinks.forEach(link => {
-        link.classList.toggle("active", link.dataset.tab === targetId);
-      });
+      sections.forEach(sec => sec.classList.toggle("active", sec.id === targetId));
+      navLinks.forEach(link => link.classList.toggle("active", link.dataset.tab === targetId));
 
       if (updateHash && window.location.hash !== "#" + targetId) {
         history.pushState(null, "", "#" + targetId);
