@@ -570,53 +570,22 @@
 
     footer { background: var(--primary-dark); color: #e2ece6; text-align: center; padding: 28px 16px; margin-top: 24px; }
 
-    #printPortal {
-      display: none;
-    }
+    #printPortal { display: none; }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 10mm;
-      }
-
+      @page { size: A4 portrait; margin: 10mm; }
       html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: auto !important;
-        overflow: visible !important;
-        background: #ffffff !important;
+        margin: 0 !important; padding: 0 !important; height: auto !important;
+        overflow: visible !important; background: #ffffff !important;
       }
-
-      body > *:not(#printPortal) {
-        display: none !important;
-      }
-
+      body > *:not(#printPortal) { display: none !important; }
       #printPortal {
-        display: block !important;
-        position: static !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
+        display: block !important; position: static !important; width: 100% !important;
+        margin: 0 !important; padding: 0 !important; break-inside: avoid; page-break-inside: avoid;
       }
-
-      .marksheet-sheet {
-        padding: 12px;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      .marksheet-meta td,
-      .marksheet-table td,
-      .marksheet-summary td {
-        padding: 5px 8px;
-      }
-
-      .no-print {
-        display: none !important;
-      }
+      .marksheet-sheet { padding: 12px; break-inside: avoid; page-break-inside: avoid; }
+      .marksheet-meta td, .marksheet-table td, .marksheet-summary td { padding: 5px 8px; }
+      .no-print { display: none !important; }
     }
 
     @media (max-width: 650px) {
@@ -864,8 +833,8 @@
           <div class="form-group">
             <label for="resExam">পরীক্ষা নির্বাচন করুন</label>
             <select id="resExam">
-              <option value="২য় সাময়িক">২য় সাময়িক পরীক্ষা</option>
               <option value="১ম সাময়িক">১ম সাময়িক পরীক্ষা</option>
+              <option value="২য় সাময়িক">২য় সাময়িক পরীক্ষা</option>
               <option value="বার্ষিক">বার্ষিক পরীক্ষা</option>
             </select>
           </div>
@@ -877,7 +846,7 @@
           </div>
           <div class="form-group">
             <label for="resSearch">রোল নম্বর বা শিক্ষার্থীর নাম</label>
-            <input type="text" id="resSearch" placeholder="যেমন: ১, আকরাম, রাহাত" />
+            <input type="text" id="resSearch" placeholder="যেমন: ১, ইয়াকুব, আকরাম" />
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
@@ -1384,7 +1353,12 @@
 
     window.addEventListener("hashchange", function () {
       const hashId = window.location.hash.replace("#", "");
-            activateTab(hashId || "home", false);
+      activateTab(hashId || "home", false);
+    });
+
+    (function initInitialTab() {
+      const hashId = window.location.hash.replace("#", "");
+      activateTab(hashId || "home", false);
     })();
 
     function openLightbox(src, alt) {
@@ -1793,7 +1767,16 @@
       setTimeout(cleanup, 1500);
     }
 
-    // ৭. পরীক্ষার ফলাফল (শিক্ষাবর্ষ ও ৩ পরীক্ষা অনুযায়ী)
+    // ৭. পরীক্ষার ফলাফল (১ম সাময়িক -> ২য় সাময়িক -> বার্ষিক)
+    const DEFAULT_JAMATS = [
+      "দশম (শরহে জামী)",
+      "নবম (কাফিয়া)",
+      "অষ্টম (হেদায়াতুন্নাহু)",
+      "সপ্তম (নাহবেমীর)",
+      "ষষ্ঠ (মিযান)",
+      "পঞ্চম (খুসুসী)"
+    ];
+
     const ALL_EXAM_RESULTS = {
       "১৪৪৭-৪৮": {
         "১ম সাময়িক": [
@@ -2054,14 +2037,15 @@
       function populateJamatOptions() {
         const prev = jamatSel.value;
         const data = getCurrentData();
+        const jamatNames = data.length ? data.map(g => g.jamat) : DEFAULT_JAMATS;
         jamatSel.innerHTML = '<option value="">সব জামাত</option>';
-        data.forEach(group => {
+        jamatNames.forEach(name => {
           const opt = document.createElement("option");
-          opt.value = group.jamat;
-          opt.textContent = group.jamat;
+          opt.value = name;
+          opt.textContent = name;
           jamatSel.appendChild(opt);
         });
-        if (data.some(g => g.jamat === prev)) jamatSel.value = prev;
+        if (jamatNames.includes(prev)) jamatSel.value = prev;
       }
 
       function toAsciiDigits(str) {
