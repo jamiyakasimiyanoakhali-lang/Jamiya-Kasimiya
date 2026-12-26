@@ -568,41 +568,48 @@
 
     footer { background: var(--primary-dark); color: #e2ece6; text-align: center; padding: 28px 16px; margin-top: 24px; }
 
+    #printPortal {
+      display: none;
+    }
+
     @media print {
-      body * {
-        visibility: hidden;
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
       }
 
-      body.print-marksheet #studentResultCard,
-      body.print-marksheet #studentResultCard * {
-        visibility: visible;
-      }
-
-      body.print-marksheet #studentResultCard {
-        display: block !important;
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
-        margin: 0;
-        padding: 12px;
-        border: none !important;
-        box-shadow: none !important;
-        background: #fff !important;
-      }
-
-      body:not(.print-marksheet) #results .staff-table-wrap,
-      body:not(.print-marksheet) #results .staff-table-wrap * {
-        visibility: visible;
-      }
-
-      body:not(.print-marksheet) #results .staff-table-wrap {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 100%;
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
         overflow: visible !important;
-        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+
+      body > *:not(#printPortal) {
+        display: none !important;
+      }
+
+      #printPortal {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .marksheet-sheet {
+        padding: 12px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .marksheet-meta td,
+      .marksheet-table td,
+      .marksheet-summary td {
+        padding: 5px 8px;
       }
 
       .no-print {
@@ -1264,6 +1271,9 @@
     <p style="font-size:0.9rem;opacity:0.85;">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী</p>
   </footer>
 
+  <!-- Dedicated Print Portal -->
+  <div id="printPortal" aria-hidden="true"></div>
+
   <!-- JavaScript -->
   <script>
     // ০. মেইন ব্যানার স্লাইডার
@@ -1737,20 +1747,42 @@
       msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
-    // ৬. শুধু মার্কশিট (অথবা টেবিল) প্রিন্ট করার ফাংশন
+    // ৬. Print Portal দিয়ে ঠিক ১ পাতায় মার্কশিট প্রিন্ট
     function printMarksheet() {
+      const portal = document.getElementById("printPortal");
       const cardEl = document.getElementById("studentResultCard");
+      const tableWrap = document.querySelector("#results .staff-table-wrap");
+
+      if (!portal) {
+        window.print();
+        return;
+      }
+
+      portal.innerHTML = "";
+
       const hasMarksheet = cardEl && cardEl.style.display !== "none" && cardEl.innerHTML.trim() !== "";
+      const sourceNode = hasMarksheet ? cardEl.firstElementChild || cardEl : tableWrap;
 
-      document.body.classList.toggle("print-marksheet", Boolean(hasMarksheet));
+      if (!sourceNode) {
+        window.print();
+        return;
+      }
+
+      const clone = sourceNode.cloneNode(true);
+      clone.querySelectorAll(".no-print").forEach(el => el.remove());
+      portal.appendChild(clone);
+
+      const cleanup = () => {
+        portal.innerHTML = "";
+        window.removeEventListener("afterprint", cleanup);
+      };
+
+      window.addEventListener("afterprint", cleanup);
       window.print();
-
-      setTimeout(() => {
-        document.body.classList.remove("print-marksheet");
-      }, 500);
+      setTimeout(cleanup, 1500);
     }
 
-    // ৭. পরীক্ষার ফলাফল (নিজেরা আপডেট করতে হলে শুধু EXAM_RESULTS_DATA অংশটি পরিবর্তন করবেন)
+    // ৭. পরীক্ষার ফলাফল
     const EXAM_RESULTS_DATA = [
       {
         jamat: "الصف العاشر (দশম)",
