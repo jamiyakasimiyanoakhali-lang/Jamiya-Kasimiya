@@ -389,6 +389,112 @@
     .staff-table .serial { width: 55px; }
     .staff-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
+    /* Official Marksheet Design */
+    .marksheet-sheet {
+      background: #ffffff;
+      border: 2px solid #1f2933;
+      padding: 18px;
+      color: #111827;
+      font-family: 'SolaimanLipi', sans-serif;
+    }
+    .marksheet-head {
+      display: grid;
+      grid-template-columns: 96px 1fr 96px;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #1f2933;
+      padding-bottom: 12px;
+      text-align: center;
+    }
+    .marksheet-head img.ms-logo {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .marksheet-head h3 {
+      font-size: 1.45rem;
+      color: #023e5a;
+      margin-bottom: 2px;
+    }
+    .marksheet-head .ms-sub {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .marksheet-head .ms-year {
+      font-size: 0.92rem;
+      color: #374151;
+    }
+    .marksheet-qr {
+      width: 84px;
+      height: 84px;
+      border: 1px solid #1f2933;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      padding: 4px;
+      background: #fff;
+    }
+    .marksheet-marhala {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 8px;
+      border-bottom: 1.5px solid #1f2933;
+      background: #f9fafb;
+    }
+    .marksheet-meta {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+    .marksheet-meta td {
+      border: 1px solid #1f2933;
+      padding: 6px 10px;
+      text-align: left;
+    }
+    .marksheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: -1px;
+      font-size: 0.98rem;
+    }
+    .marksheet-table th {
+      background: #6b7280;
+      color: #ffffff;
+      border: 1px solid #1f2933;
+      padding: 8px;
+      text-align: center;
+    }
+    .marksheet-table td {
+      border: 1px solid #1f2933;
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .marksheet-table td.sub-name {
+      text-align: left;
+      font-weight: 600;
+    }
+    .marksheet-summary {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: -1px;
+    }
+    .marksheet-summary td {
+      border: 1px solid #1f2933;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+    .marksheet-summary td.label {
+      text-align: right;
+      width: 72%;
+      background: #f9fafb;
+    }
+    .marksheet-summary td.val {
+      text-align: center;
+    }
+
     /* Form Controls */
     .form-group { margin-bottom: 15px; min-width: 0; }
     .form-group label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 5px; }
@@ -479,8 +585,8 @@
         top: 0;
         width: 100%;
         margin: 0;
-        padding: 20px;
-        border: 2px solid #000 !important;
+        padding: 12px;
+        border: none !important;
         box-shadow: none !important;
         background: #fff !important;
       }
@@ -524,6 +630,8 @@
       .section-title h2 { font-size: 1.65rem; }
       .features { grid-template-columns: 1fr; }
       .staff-table { font-size: 0.9rem; }
+      .marksheet-head { grid-template-columns: 64px 1fr 64px; gap: 6px; }
+      .marksheet-head img.ms-logo, .marksheet-qr { width: 60px; height: 60px; }
       .form-grid { grid-template-columns: 1fr; }
       .form-grid .full-width { grid-column: auto; }
       .form-card { padding: 13px; }
@@ -758,7 +866,7 @@
         </div>
       </div>
 
-      <div id="studentResultCard" class="card" style="display:none; margin-bottom:20px; border-left:5px solid var(--accent);"></div>
+      <div id="studentResultCard" style="display:none; margin-bottom:20px;"></div>
 
       <div class="staff-table-wrap">
         <table class="staff-table" style="min-width: 720px;">
@@ -1794,15 +1902,70 @@
       }
 
       function renderStudentCard(entry) {
-        const rows = entry.subjects.map((sub, i) => `<li><strong>${sub}:</strong> ${entry.marks[i] ?? "—"}</li>`).join("");
+        const rowsHtml = entry.subjects.map((sub, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td class="sub-name">${sub}</td>
+            <td>${entry.marks[i] ?? "—"}</td>
+          </tr>
+        `).join("");
+
+        const qrPayload = encodeURIComponent(
+          `Jamiya Kasimiya | Jamat: ${entry.jamat} | Roll: ${entry.roll} | Name: ${entry.name} | Total: ${entry.total}`
+        );
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${qrPayload}`;
+
         cardEl.style.display = "block";
         cardEl.innerHTML = `
-          <span class="notice-date">ব্যক্তিগত মার্কশিট • ${entry.jamat}</span>
-          <h3 style="margin-top:6px;">${entry.name} (রোল: ${entry.roll})</h3>
-          <p><strong>মোট নম্বর:</strong> ${entry.total} | <strong>গড়:</strong> ${entry.avg} | <strong>তাকদির:</strong> ${entry.grade}</p>
-          <ul style="columns:2; gap:14px; padding-left:18px; margin-top:10px; list-style:disc;">${rows}</ul>
-          <div class="no-print" style="margin-top: 14px; text-align: right;">
-            <button type="button" class="btn-sm" onclick="printMarksheet()">শুধু এই মার্কশিট প্রিন্ট করুন</button>
+          <div class="marksheet-sheet">
+            <div class="marksheet-head">
+              <img src="logo.png" alt="লোগো" class="ms-logo" />
+              <div>
+                <h3>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</h3>
+                <div class="ms-sub">উত্তর নাজিরপুর, চৌমুহনী, বেগমগঞ্জ, নোয়াখালী</div>
+                <div class="ms-year">২য় সাময়িক পরীক্ষা • ১৪৪৭–৪৮ হি.</div>
+              </div>
+              <div class="marksheet-qr">
+                <img src="${qrUrl}" alt="QR Code" style="width:100%; height:100%; object-fit:contain;" />
+              </div>
+            </div>
+
+            <div class="marksheet-marhala">মারহালা / জামাত - ${entry.jamat}</div>
+
+            <table class="marksheet-meta">
+              <tr>
+                <td><strong>রোল নং</strong> - ${entry.roll}</td>
+                <td><strong>পরীক্ষা</strong> - ২য় সাময়িক</td>
+              </tr>
+              <tr>
+                <td><strong>নাম</strong> - ${entry.name}</td>
+                <td><strong>শিক্ষাবর্ষ</strong> - ১৪৪৭–৪৮ হি.</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>মাদরাসা</strong> - শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</td>
+              </tr>
+            </table>
+
+            <table class="marksheet-table">
+              <thead>
+                <tr>
+                  <th style="width:80px;">ক্রমিক নং</th>
+                  <th>বিষয়</th>
+                  <th style="width:130px;">প্রাপ্ত নম্বর</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+
+            <table class="marksheet-summary">
+              <tr><td class="label">মোট প্রাপ্ত নম্বর</td><td class="val">${entry.total}</td></tr>
+              <tr><td class="label">গড় নম্বর</td><td class="val">${entry.avg}</td></tr>
+              <tr><td class="label">প্রাপ্ত বিভাগ / তাকদির</td><td class="val">${entry.grade}</td></tr>
+            </table>
+
+            <div class="no-print" style="margin-top: 14px; text-align: right;">
+              <button type="button" class="btn-sm" onclick="printMarksheet()">শুধু এই মার্কশিট প্রিন্ট করুন</button>
+            </div>
           </div>
         `;
       }
