@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn" dir="ltr">
 <head>
@@ -6,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <title>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</title>
+  <meta name="description" content="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী — উত্তর নাজিরপুর, চৌমুহনী, বেগমগঞ্জ, নোয়াখালী। নতুন শিক্ষাবর্ষে ভর্তি চলছে।" />
+  <meta property="og:title" content="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী" />
+  <meta property="og:description" content="কিতাব, হিফজুল কুরআন, নাজেরা ও নূরানী বিভাগ। নতুন শিক্ষাবর্ষে ভর্তি চলছে।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="main-banner.jpg" />
 
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="shortcut icon" type="image/png" href="logo.png">
 
   <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
@@ -23,6 +26,7 @@
       --ocean-blue: #235347;
       --accent: #c9972c;
       --accent-light: #f6ecd3;
+      --bkash: #d12053;
       --bg: #f7f9f7;
       --card: #ffffff;
       --text: #1f2933;
@@ -30,16 +34,8 @@
       --border: #dce5df;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'SolaimanLipi', sans-serif;
       background: var(--bg);
@@ -47,468 +43,214 @@
       line-height: 1.7;
     }
 
-    .site-cover {
-      background: #ffffff;
-      padding: 0;
-      text-align: center;
-    }
+    section[id] { scroll-margin-top: 90px; }
 
-    .identity-panel {
-      background: var(--ocean-blue);
-      color: #ffffff;
-      padding: 25px 16px 20px;
-    }
-
+    /* Header Identity */
+    .site-cover { background: #ffffff; padding: 0; text-align: center; }
+    .identity-panel { background: var(--ocean-blue); color: #ffffff; padding: 25px 16px 20px; }
     .identity-row {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 155px 1fr;
-      align-items: center;
-      gap: 20px;
-      position: relative;
-      isolation: isolate;
+      max-width: 1120px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 155px 1fr;
+      align-items: center; gap: 20px;
+      position: relative; isolation: isolate;
     }
-
     .identity-row::before {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      top: -25px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 155px;
-      height: 170px;
-      background: #ffffff;
-      border-radius: 0 0 30px 30px;
-      pointer-events: none;
+      content: ""; position: absolute; z-index: 0; top: -25px; left: 50%;
+      transform: translateX(-50%); width: 155px; height: 170px;
+      background: #ffffff; border-radius: 0 0 30px 30px; pointer-events: none;
     }
-
     .identity-english {
-      position: relative;
-      z-index: 1;
-      color: #ffffff;
-      font-size: clamp(1.1rem, 2vw, 1.65rem);
-      font-weight: 700;
-      line-height: 1.5;
-      text-align: center;
+      position: relative; z-index: 1; color: #ffffff;
+      font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.5; text-align: center;
     }
-
     .identity-arabic {
-      position: relative;
-      z-index: 1;
-      font-family: 'Amiri', serif;
-      color: #ffffff;
-      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-      line-height: 1.7;
-      text-align: center;
-      direction: rtl;
+      position: relative; z-index: 1; font-family: 'Amiri', serif; color: #ffffff;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.7; text-align: center; direction: rtl;
     }
-
     .site-logo {
-      position: relative;
-      z-index: 1;
-      width: 145px;
-      height: 145px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
+      position: relative; z-index: 1; width: 145px; height: 145px;
+      object-fit: contain; display: block; margin: 0 auto;
     }
-
     .identity-bangla {
-      max-width: 1200px;
-      margin: 12px auto 0;
-      padding: 5px 0 0;
-      color: #ffffff;
-      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.5;
-      text-align: center;
+      max-width: 1200px; margin: 12px auto 0; padding: 5px 0 0; color: #ffffff;
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.5; text-align: center;
     }
-
     .identity-address {
-      max-width: 1100px;
-      margin: 5px auto 0;
-      color: #ffffff;
-      font-size: clamp(0.9rem, 1.5vw, 1.15rem);
-      text-align: center;
+      max-width: 1100px; margin: 5px auto 0; color: #ffffff;
+      font-size: clamp(0.9rem, 1.5vw, 1.15rem); text-align: center;
     }
+    .main-banner { width: 100%; line-height: 0; }
+    .main-banner img { width: 100%; height: auto; display: block; }
 
-    .main-banner {
-      width: 100%;
-      line-height: 0;
-    }
-
-    .main-banner img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Top Bar */
-
-    .topbar {
-      background: var(--primary-dark);
-      color: #fff;
-      font-size: 0.9rem;
-      padding: 8px 16px;
-    }
-
+    /* Topbar & Nav */
+    .topbar { background: var(--primary-dark); color: #fff; font-size: 0.9rem; padding: 8px 16px; }
     .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
+      max-width: 1120px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;
     }
-
     header {
-      background: #fff;
-      border-bottom: 3px solid var(--accent);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      background: #fff; border-bottom: 3px solid var(--accent);
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     }
-
     .nav-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 16px;
     }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 14px;
-    }
-
+    nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
     nav a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.98rem;
-      padding: 4px 6px;
-      border-radius: 6px;
-      transition: 0.2s;
+      text-decoration: none; color: var(--text); font-weight: 600;
+      font-size: 0.96rem; padding: 4px 8px; border-radius: 6px; transition: 0.2s;
     }
+    nav a:hover { background: var(--accent-light); color: var(--primary-dark); }
 
-    nav a:hover {
-      background: var(--accent-light);
-      color: var(--primary-dark);
-    }
+    /* Sections & Cards */
+    section { max-width: 1120px; margin: 0 auto; padding: 52px 16px; }
+    .section-title { text-align: center; margin-bottom: 28px; }
+    .section-title h2 { font-size: 2rem; color: var(--primary-dark); margin-bottom: 6px; }
+    .section-title p { color: var(--muted); }
 
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 56px 16px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      color: var(--muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
+    .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.28rem; }
 
-    .card h3 {
-      color: var(--primary);
-      margin-bottom: 10px;
-      font-size: 1.28rem;
-    }
-
+    /* Features */
     .features {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 14px;
+      list-style: none; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px;
     }
-
     .features li {
-      background: #fff;
-      border-left: 4px solid var(--primary);
-      padding: 14px 16px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      font-weight: 500;
+      background: #fff; border-left: 4px solid var(--primary);
+      padding: 14px 16px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); font-weight: 500;
     }
 
+    /* Notice Board */
+    .notice-list { display: grid; gap: 14px; }
+    .notice-item {
+      background: #fff; border: 1px solid var(--border);
+      border-left: 5px solid var(--accent); border-radius: 10px;
+      padding: 16px 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .notice-date {
+      display: inline-block; background: var(--accent-light);
+      color: var(--primary-dark); font-size: 0.85rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .notice-item h4 { color: var(--primary-dark); font-size: 1.15rem; margin-bottom: 2px; }
+    .notice-item p { color: var(--muted); font-size: 0.96rem; }
+    .btn-sm {
+      display: inline-block; padding: 8px 16px; border-radius: 6px;
+      background: var(--primary-dark); color: #fff; text-decoration: none;
+      font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+    }
+    .btn-sm:hover { background: var(--primary); }
+
+    /* Donation Section */
+    .donate-card {
+      background: linear-gradient(135deg, #fff5f8, #ffffff);
+      border: 2px solid #f3c4d3; border-radius: 14px; padding: 24px;
+      text-align: center;
+    }
+    .bkash-badge {
+      display: inline-block; background: var(--bkash); color: #fff;
+      font-weight: 700; padding: 4px 14px; border-radius: 999px;
+      font-size: 0.9rem; margin-bottom: 10px;
+    }
+    .account-number {
+      font-size: 1.6rem; font-weight: 700; color: var(--primary-dark);
+      letter-spacing: 0.5px; margin: 10px 0; direction: ltr;
+    }
+    .copy-btn {
+      background: var(--bkash); color: #fff; border: none;
+      padding: 10px 20px; border-radius: 8px; font-family: inherit;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .copy-btn:hover { opacity: 0.9; }
+    .copy-feedback {
+      display: block; margin-top: 8px; font-size: 0.9rem;
+      color: var(--ocean-blue); font-weight: 700; min-height: 22px;
+    }
+
+    /* Staff Table */
     .staff-table-wrap {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; overflow-x: auto; box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
-
-    .staff-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 750px;
-      text-align: center;
-    }
-
+    .staff-table { width: 100%; border-collapse: collapse; min-width: 750px; text-align: center; }
     .staff-table th {
-      background: var(--primary-dark);
-      color: #fff;
-      padding: 14px 10px;
-      font-weight: 600;
-      white-space: nowrap;
+      background: var(--primary-dark); color: #fff;
+      padding: 14px 10px; font-weight: 600; white-space: nowrap;
     }
+    .staff-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .staff-table tbody tr:nth-child(even) { background: #f3f7f4; }
+    .staff-table tbody tr:hover { background: var(--accent-light); }
+    .staff-table tbody tr:last-child td { border-bottom: none; }
+    .staff-table .staff-name { text-align: left; font-weight: 600; color: var(--primary-dark); min-width: 230px; }
+    .staff-table .staff-phone { min-width: 155px; }
+    .staff-table .staff-phone a { color: var(--primary); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .staff-table .staff-phone a:hover { color: #c07800; text-decoration: underline; }
+    .staff-table .serial { width: 55px; }
+    .staff-note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
-    .staff-table td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .staff-table tbody tr:nth-child(even) {
-      background: #f3f7f4;
-    }
-
-    .staff-table tbody tr:hover {
-      background: var(--accent-light);
-    }
-
-    .staff-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .staff-table .staff-name {
-      text-align: left;
-      font-weight: 600;
-      color: var(--primary-dark);
-      min-width: 230px;
-    }
-
-    .staff-table .staff-phone {
-      min-width: 155px;
-    }
-
-    .staff-table .staff-phone a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .staff-table .staff-phone a:hover {
-      color: #c07800;
-      text-decoration: underline;
-    }
-
-    .staff-table .serial {
-      width: 55px;
-    }
-
-    .staff-note {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
-    }
-
-    form {
-      display: grid;
-      gap: 14px;
-    }
-
-    label {
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
+    /* Form */
+    form { display: grid; gap: 14px; }
+    label { font-weight: 600; font-size: 0.95rem; }
     input, select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 1rem;
-      background: #fff;
+      width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-family: inherit; font-size: 1rem; background: #fff;
     }
-
     .notice-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--accent-light);
-      color: var(--primary-dark);
-      font-weight: 600;
-      display: none;
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: var(--accent-light); color: var(--primary-dark);
+      font-weight: 600; display: none;
     }
-
+    .notice-box a { color: var(--primary-dark); text-decoration: underline; font-weight: 700; }
     .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      font-family: inherit;
+      display: inline-block; padding: 12px 22px; border-radius: 8px;
+      text-decoration: none; font-weight: 700; border: none;
+      cursor: pointer; font-size: 1rem; font-family: inherit;
     }
+    .btn-gold { background: var(--accent); color: #161616; }
 
-    .btn-gold {
-      background: var(--accent);
-      color: #161616;
+    /* Map & Contact */
+    .contact-item { margin-bottom: 12px; }
+    .phone-link { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 1.12rem; }
+    .map-wrap {
+      margin-top: 20px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,0.04);
     }
+    .map-wrap iframe { width: 100%; height: 340px; border: 0; display: block; }
 
-    .contact-item {
-      margin-bottom: 12px;
-    }
-
-    .phone-link {
-      color: var(--primary);
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1.12rem;
-    }
-
-    footer {
-      background: var(--primary-dark);
-      color: #e2ece6;
-      text-align: center;
-      padding: 28px 16px;
-      margin-top: 24px;
-    }
+    footer { background: var(--primary-dark); color: #e2ece6; text-align: center; padding: 28px 16px; margin-top: 24px; }
 
     @media (max-width: 650px) {
-
-      .identity-panel {
-        padding: 15px 10px 15px;
-      }
-
-      .identity-row {
-        grid-template-columns: 1fr 90px 1fr;
-        gap: 6px;
-      }
-
-      .identity-row::before {
-        top: -15px;
-        width: 90px !important;
-        height: 105px;
-        border-radius: 0 0 20px 20px;
-      }
-
-      .site-logo {
-        width: 90px;
-        height: 90px;
-      }
-
-      .identity-english {
-        font-size: 0.9rem;
-        line-height: 1.5;
-      }
-
-      .identity-arabic {
-        font-size: 1.15rem;
-        line-height: 1.7;
-      }
-
-      .identity-bangla {
-        font-size: 1.65rem;
-        margin-top: 10px;
-        line-height: 1.5;
-      }
-
-      .identity-address {
-        font-size: 0.85rem;
-        line-height: 1.6;
-      }
-
-      .nav-wrap {
-        flex-direction: column;
-        align-items: center;
-        padding: 10px;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 6px;
-      }
-
-      nav a {
-        font-size: 0.9rem;
-      }
-
-      .section-title h2 {
-        font-size: 1.65rem;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      .staff-table {
-        font-size: 0.9rem;
-      }
+      .identity-panel { padding: 15px 10px 15px; }
+      .identity-row { grid-template-columns: 1fr 90px 1fr; gap: 6px; }
+      .identity-row::before { top: -15px; width: 90px !important; height: 105px; border-radius: 0 0 20px 20px; }
+      .site-logo { width: 90px; height: 90px; }
+      .identity-english { font-size: 0.9rem; line-height: 1.5; }
+      .identity-arabic { font-size: 1.15rem; line-height: 1.7; }
+      .identity-bangla { font-size: 1.65rem; margin-top: 10px; line-height: 1.5; }
+      .identity-address { font-size: 0.85rem; line-height: 1.6; }
+      .nav-wrap { flex-direction: column; align-items: center; padding: 10px; }
+      nav { justify-content: center; gap: 6px; }
+      nav a { font-size: 0.9rem; }
+      .section-title h2 { font-size: 1.65rem; }
+      .features { grid-template-columns: 1fr; }
+      .staff-table { font-size: 0.9rem; }
     }
-
     @media (max-width: 380px) {
-
-      .identity-row {
-        grid-template-columns: 1fr 75px 1fr;
-        gap: 3px;
-      }
-
-      .identity-row::before {
-        width: 78px !important;
-        height: 90px;
-        border-radius: 0 0 18px 18px;
-      }
-
-      .site-logo {
-        width: 75px;
-        height: 75px;
-      }
-
-      .identity-english {
-        font-size: 0.78rem;
-      }
-
-      .identity-arabic {
-        font-size: 1rem;
-      }
-
-      .identity-bangla {
-        font-size: 1.4rem;
-      }
+      .identity-row { grid-template-columns: 1fr 75px 1fr; gap: 3px; }
+      .identity-row::before { width: 78px !important; height: 90px; border-radius: 0 0 18px 18px; }
+      .site-logo { width: 75px; height: 75px; }
+      .identity-english { font-size: 0.78rem; }
+      .identity-arabic { font-size: 1rem; }
+      .identity-bangla { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -516,58 +258,38 @@
 <body>
 
   <!-- Main Madrasa Identity Header -->
-
   <div class="site-cover">
-
     <div class="identity-panel">
-
       <div class="identity-row">
-
-        <div class="identity-english">
-          Shamsher Ali Jamiya Kasimiya Noakhali
-        </div>
-
+        <div class="identity-english">Shamsher Ali Jamiya Kasimiya Noakhali</div>
         <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
-
-        <div class="identity-arabic">
-          الجامعة القاسمية شمشير علي نواخالي
-        </div>
-
+        <div class="identity-arabic">الجامعة القاسمية شمشير علي نواخالي</div>
       </div>
-
-      <h1 class="identity-bangla">
-        শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী
-      </h1>
-
-      <p class="identity-address">
-        উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
-      </p>
-
+      <h1 class="identity-bangla">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</h1>
+      <p class="identity-address">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।</p>
     </div>
-
     <div class="main-banner">
       <img src="main-banner.jpg" alt="শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী" />
     </div>
-
   </div>
 
-  <!-- Top Bar: Address Removed, Phone Kept -->
-
+  <!-- Top Bar -->
   <div class="topbar">
     <div class="topbar-inner">
-     <span style="color: #FFD700;">📞</span> মাওলানা নোমান আল আতিকী, মুহতামিম: 01811-625585</span>
+      <span>📞 মাওলানা নোমান আল আতিকী, মুহতামিম: 01811-625585</span>
     </div>
   </div>
 
   <!-- Navigation -->
-
   <header>
     <div class="nav-wrap">
       <nav>
         <a href="#about">পরিচিতি</a>
+        <a href="#notices">নোটিশ ও ফলাফল</a>
         <a href="#departments">বিভাগসমূহ</a>
         <a href="#features">বৈশিষ্ট্য</a>
         <a href="#staff">শিক্ষক ও কর্মকর্তা</a>
+        <a href="#donation">অনুদান</a>
         <a href="#admission">ভর্তি</a>
         <a href="#contact">যোগাযোগ</a>
       </nav>
@@ -575,14 +297,11 @@
   </header>
 
   <!-- About -->
-
   <section id="about">
-
     <div class="section-title">
       <h2>মাদরাসা পরিচিতি</h2>
       <p>দ্বীনি ইলম ও আধুনিক শিক্ষার সমন্বয়ে আদর্শ মানুষ গড়ার প্রত্যয়</p>
     </div>
-
     <div class="card">
       <p>
         <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
@@ -592,56 +311,56 @@
         বাংলা, অংক ও ইংরেজি শিক্ষার ওপর বিশেষ গুরুত্ব দেওয়া হয়।
       </p>
     </div>
+  </section>
 
+  <!-- Notice Board & Results -->
+  <section id="notices">
+    <div class="section-title">
+      <h2>নোটিশ বোর্ড ও পরীক্ষার ফলাফল</h2>
+      <p>মাদরাসার সাম্প্রতিক ঘোষণা, ছুটির নোটিশ ও পরীক্ষার ফলাফল</p>
+    </div>
+
+    <div id="noticeList" class="notice-list">
+      <!-- JavaScript থেকে স্বয়ংক্রিয়ভাবে লোড হবে -->
+    </div>
+
+    <p class="staff-note" style="margin-top: 16px;">
+      পরীক্ষার ফলাফল বা নতুন নোটিশ যুক্ত করতে এই ফাইলের নিচের <code>noticesData</code> অংশে শুধু নতুন লাইন যোগ করুন অথবা Google Sheet লিংক বসান।
+    </p>
   </section>
 
   <!-- Departments -->
-
   <section id="departments">
-
     <div class="section-title">
       <h2>বিভাগসমূহ</h2>
       <p>শিক্ষার্থীদের যোগ্যতা ও বয়স অনুযায়ী সুবিন্যস্ত পাঠদান</p>
     </div>
-
     <div class="grid-2">
-
       <div class="card">
         <h3>কিতাব বিভাগ</h3>
-        <p>
-          শরহে বেকায়া, শরহে জামী, কাফিয়া, হেদায়াতুন্নাহু,
-          নাহবেমীর, মিযান, খুসুসী ও চতুর্থ জামাত।
-        </p>
+        <p>শরহে বেকায়া, শরহে জামী, কাফিয়া, হেদায়াতুন্নাহু, নাহবেমীর, মিযান, খুসুসী ও চতুর্থ জামাত।</p>
       </div>
-
       <div class="card">
         <h3>হিফজুল কুরআন বিভাগ</h3>
         <p>তাজবীদ ও মাখরাজ ঠিক রেখে নির্ভুল ও দ্রুত কুরআন হিফজের বিশেষ ব্যবস্থা।</p>
       </div>
-
       <div class="card">
         <h3>নাজেরা বিভাগ</h3>
         <p>শুদ্ধ উচ্চারণে কুরআন মাজিদ দেখে দেখে পড়ার দক্ষতা অর্জনের বিভাগ।</p>
       </div>
-
       <div class="card">
         <h3>নূরানী বিভাগ</h3>
         <p>শিশুদের প্রাথমিক আরবী, কায়দা, আমপারা ও বুনিয়াদি দ্বীনি শিক্ষার ভিত্তি তৈরি।</p>
       </div>
-
     </div>
-
   </section>
 
   <!-- Features -->
-
   <section id="features">
-
     <div class="section-title">
       <h2>আমাদের বৈশিষ্ট্যসমূহ</h2>
       <p>যা আমাদের প্রতিষ্ঠানকে আলাদা করে তোলে</p>
     </div>
-
     <ul class="features">
       <li>বিশিষ্ট ইসলামী চিন্তাবিদ, আলেমেদ্বীন ও বিশিষ্ট ব্যক্তিবর্গের সু-পরামর্শে পরিচালিত।</li>
       <li>সুন্নাতে রাসূল (সা.) এর আমলী জিন্দেগীর বাস্তব অনুশীলন।</li>
@@ -651,22 +370,16 @@
       <li>শরীয়ত সম্মত খেলাধুলা ও শরীর চর্চার সুব্যবস্থা।</li>
       <li>সম্পূর্ণ কোলাহলমুক্ত মনোরম ও নিরিবিলি পরিবেশ।</li>
     </ul>
-
   </section>
 
   <!-- Teachers and Staff -->
-
   <section id="staff">
-
     <div class="section-title">
       <h2>শিক্ষক ও কর্মকর্তা পরিচিতি</h2>
       <p>মাদরাসার সম্মানিত শিক্ষক ও কর্মকর্তা-কর্মচারীবৃন্দ</p>
     </div>
-
     <div class="staff-table-wrap">
-
       <table class="staff-table">
-
         <thead>
           <tr>
             <th class="serial">ক্র.</th>
@@ -676,9 +389,7 @@
             <th>মোবাইল নাম্বার</th>
           </tr>
         </thead>
-
         <tbody>
-
           <tr>
             <td>১</td>
             <td class="staff-name">মাওলানা নোমান আল আতিকী সাহেব</td>
@@ -686,7 +397,6 @@
             <td>—</td>
             <td class="staff-phone"><a href="tel:01811625585">01811-625585</a></td>
           </tr>
-
           <tr>
             <td>২</td>
             <td class="staff-name">মাওলানা জয়নাল আবেদীন সাহেব</td>
@@ -694,7 +404,6 @@
             <td>নুরানী প্রধান</td>
             <td class="staff-phone"><a href="tel:01830767721">01830-767721</a></td>
           </tr>
-
           <tr>
             <td>৩</td>
             <td class="staff-name">মাওলানা এনায়েতুল্লাহ আল ফারুকী সাহেব</td>
@@ -702,7 +411,6 @@
             <td>হেদায়েতুন্নাহু</td>
             <td class="staff-phone"><a href="tel:01714491601">01714-491601</a></td>
           </tr>
-
           <tr>
             <td>৪</td>
             <td class="staff-name">হা. মাও. মুফতি ফিরোজ আলম সাহেব</td>
@@ -710,7 +418,6 @@
             <td>কাফিয়া</td>
             <td class="staff-phone"><a href="tel:01822971850">01822-971850</a></td>
           </tr>
-
           <tr>
             <td>৫</td>
             <td class="staff-name">মাও. মুফতি আব্দুর রহমান সাহেব</td>
@@ -721,7 +428,6 @@
               <a href="tel:01629006261">01629-006261</a>
             </td>
           </tr>
-
           <tr>
             <td>৬</td>
             <td class="staff-name">হা. মাও. মুফতি মাহমুদুল হাসান সাহেব</td>
@@ -729,7 +435,6 @@
             <td>খুসুসী</td>
             <td class="staff-phone"><a href="tel:01628708610">01628-708610</a></td>
           </tr>
-
           <tr>
             <td>৭</td>
             <td class="staff-name">মাও. মুফতি মাকসুদুর রহমান মারুফ সাহেব</td>
@@ -737,7 +442,6 @@
             <td>শরহে জামী</td>
             <td class="staff-phone"><a href="tel:01876593158">01876-593158</a></td>
           </tr>
-
           <tr>
             <td>৮</td>
             <td class="staff-name">মাও. মুফতি আব্দুর রহিম সাহেব</td>
@@ -745,7 +449,6 @@
             <td>নাহবেমীর</td>
             <td class="staff-phone"><a href="tel:01874591686">01874-591686</a></td>
           </tr>
-
           <tr>
             <td>৯</td>
             <td class="staff-name">হা. মাও. ওমায়ের হুসাইন সাহেব</td>
@@ -753,7 +456,6 @@
             <td>হিফজ্ বিভাগ</td>
             <td class="staff-phone"><a href="tel:01568309628">01568-309628</a></td>
           </tr>
-
           <tr>
             <td>১০</td>
             <td class="staff-name">জনাব মাস্টার রেজাউল হক সাহেব</td>
@@ -761,48 +463,67 @@
             <td>—</td>
             <td class="staff-phone"><a href="tel:01865610627">01865-610627</a></td>
           </tr>
-
         </tbody>
-
       </table>
+    </div>
+    <p class="staff-note">মোবাইল নম্বরে ক্লিক করলে সরাসরি কল করা যাবে। ছোট পর্দায় সম্পূর্ণ তালিকা দেখতে ডানে-বামে স্ক্রল করুন।</p>
+  </section>
 
+  <!-- Donation Section -->
+  <section id="donation">
+    <div class="section-title">
+      <h2>অনুদান ও সহযোগিতা</h2>
+      <p>লিল্লাহ বোর্ডিং, যাকাত ও মাদরাসার নির্মাণ তহবিলে অংশগ্রহণ করুন</p>
     </div>
 
-    <p class="staff-note">
-      মোবাইল নম্বরে ক্লিক করলে সরাসরি কল করা যাবে।
-      ছোট পর্দায় সম্পূর্ণ তালিকা দেখতে ডানে-বামে স্ক্রল করুন।
-    </p>
+    <div class="grid-2">
+      <div class="donate-card">
+        <span class="bkash-badge">বিকাশ (bKash)</span>
+        <h3>অনুদান পাঠানোর নম্বর</h3>
+        <div class="account-number" id="bkashNum">01811625585</div>
+        <button type="button" class="copy-btn" onclick="copyText('01811625585', 'bkashFeedback')">
+          নম্বর কপি করুন
+        </button>
+        <span id="bkashFeedback" class="copy-feedback"></span>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-top: 6px;">
+          (০১৮১১-৬২৫৫৮৫ — মুহতামিম) অনুদান পাঠানোর পর চাইলে WhatsApp-এ বা ফোনে জানিয়ে দিতে পারেন।
+        </p>
+      </div>
 
+      <div class="card">
+        <h3>তহবিলসমূহ</h3>
+        <ul style="padding-left: 20px; color: var(--text); display: grid; gap: 8px; margin-top: 10px;">
+          <li><strong>লিল্লাহ বোর্ডিং তহবিল:</strong> এতিম ও অসহায় শিক্ষার্থীদের থাকা-খাওয়ার ব্যবস্থা।</li>
+          <li><strong>যাকাত ও ফিতরা তহবিল:</strong> শরিয়তসম্মত খাতে যোগ্য শিক্ষার্থীদের সহায়তা।</li>
+          <li><strong>নির্মাণ ও উন্নয়ন তহবিল:</strong> মাদরাসার ভবন, পাঠাগার ও শিক্ষা উপকরণ।</li>
+        </ul>
+        <p style="color: var(--muted); font-size: 0.92rem; margin-top: 14px;">
+          ভবিষ্যতে নগদ বা ব্যাংক হিসাবের নম্বর এখানেই যুক্ত করা যাবে।
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- Admission -->
-
   <section id="admission">
-
     <div class="section-title">
       <h2>নতুন শিক্ষাবর্ষে ভর্তি চলছে</h2>
       <p>প্রাথমিক আবেদন ফরম পূরণ করুন (অথবা সরাসরি অফিসে যোগাযোগ করুন)</p>
     </div>
-
     <div class="card" style="max-width: 720px; margin: 0 auto;">
-
       <form id="admissionForm">
-
         <div>
           <label for="studentName">শিক্ষার্থীর নাম</label>
           <input type="text" id="studentName" required placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" />
         </div>
-
         <div>
           <label for="guardianName">অভিভাবকের নাম</label>
           <input type="text" id="guardianName" required placeholder="পিতা বা অভিভাবকের নাম" />
         </div>
-
         <div>
           <label for="phone">মোবাইল নম্বর</label>
           <input type="tel" id="phone" required placeholder="01XXXXXXXXX" />
         </div>
-
         <div>
           <label for="dept">কাঙ্ক্ষিত বিভাগ</label>
           <select id="dept" required>
@@ -813,90 +534,137 @@
             <option value="কিতাব বিভাগ">কিতাব বিভাগ</option>
           </select>
         </div>
-
         <div id="classBox" style="display:none;">
           <label for="className">কাঙ্ক্ষিত জামাত</label>
           <select id="className">
             <option value="">জামাত নির্বাচন করুন</option>
           </select>
         </div>
-
         <div>
           <label for="note">পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান / মন্তব্য (ঐচ্ছিক)</label>
           <textarea id="note" rows="3" placeholder="যেমন: পূর্বের জামাত বা বিশেষ কোনো তথ্য"></textarea>
         </div>
-
         <button type="submit" class="btn btn-gold">আবেদন জমা দিন</button>
-
         <div id="formMsg" class="notice-box"></div>
-
       </form>
-
     </div>
-
   </section>
 
-  <!-- Contact -->
-
+  <!-- Contact & Map -->
   <section id="contact">
-
     <div class="section-title">
       <h2>যোগাযোগ ও ঠিকানা</h2>
       <p>ভর্তি, পরামর্শ বা যেকোনো প্রয়োজনে যোগাযোগ করুন</p>
     </div>
 
     <div class="grid-2">
-
       <div class="card">
         <h3>ঠিকানা</h3>
-
         <p class="contact-item">
           চৌরাস্তার পশ্চিমে বেগমগঞ্জ খাদ্যগুদাম বরাবর ১০০ গজ উত্তরে,<br>
           উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।
         </p>
-
-        <p style="color: var(--muted); font-size: 0.95rem;">
-          টিপস: Google Maps-এ মাদরাসার পিন লোকেশন যোগ করে এখানে Embed লিংক বসালে অভিভাবকরা সহজেই আসতে পারবেন।
-        </p>
+        <a
+          class="btn-sm"
+          href="https://www.google.com/maps/search/?api=1&query=Uttar+Nazirpur+Chowmuhani+Begumganj+Noakhali"
+          target="_blank"
+          rel="noopener"
+        >
+          Google Maps-এ খুলুন
+        </a>
       </div>
 
       <div class="card">
         <h3>জরুরি যোগাযোগ</h3>
-
         <div class="contact-item">
           <div><strong>মুহতামিম</strong></div>
           <a class="phone-link" href="tel:01811625585">০১৮১১-৬২৫৫৮৫</a>
         </div>
-
         <div class="contact-item">
           <div><strong>নূরানী বিভাগের ভর্তির জন্য যোগাযোগ</strong></div>
           <a class="phone-link" href="tel:01830767721">০১৮৩০-৭৬৭৭২১</a>
         </div>
       </div>
-
     </div>
 
+    <!-- Google Maps Embed (উত্তর নাজিরপুর, চৌমুহনী, বেগমগঞ্জ, নোয়াখালী) -->
+    <div class="map-wrap">
+      <iframe
+        title="মাদরাসার অবস্থান - উত্তর নাজিরপুর, চৌমুহনী, নোয়াখালী"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Uttar%20Nazirpur,%20Chowmuhani,%20Begumganj,%20Noakhali&t=&z=15&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
   </section>
 
   <!-- Footer -->
-
   <footer>
-    <p>
-      <strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong>
-      | Shamsher Ali Jamiya Kasimiya Noakhali
-    </p>
-
-    <p style="font-size: 0.9rem; opacity: 0.85;">
-      উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী
-    </p>
+    <p><strong>শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</strong> | Shamsher Ali Jamiya Kasimiya Noakhali</p>
+    <p style="font-size: 0.9rem; opacity: 0.85;">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী</p>
   </footer>
 
   <!-- JavaScript -->
-
   <script>
+    // ১. নোটিশ বোর্ড ও পরীক্ষার ফলাফল (নতুন নোটিশ বা Google Sheet লিংক এখানে যুক্ত করুন)
+    const noticesData = [
+      {
+        date: "চলমান",
+        title: "নতুন শিক্ষাবর্ষে ভর্তি চলছে",
+        desc: "নূরানী, নাজেরা, হিফজুল কুরআন ও কিতাব বিভাগে নতুন শিক্ষার্থী ভর্তি চলছে।",
+        linkText: "অনলাইন আবেদন",
+        linkUrl: "#admission"
+      },
+      {
+        date: "ফলাফল",
+        title: "বার্ষিক পরীক্ষার ফলাফল",
+        desc: "ফলাফল প্রকাশিত হলে এখানে PDF বা Google Sheet লিংক যুক্ত করা হবে।",
+        linkText: "",
+        linkUrl: ""
+      }
+    ];
+
+    const noticeList = document.getElementById('noticeList');
+    noticesData.forEach(function (n) {
+      const item = document.createElement('div');
+      item.className = 'notice-item';
+      const btnHtml = (n.linkUrl && n.linkText)
+        ? `<a class="btn-sm" href="${n.linkUrl}"${n.linkUrl.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${n.linkText}</a>`
+        : '';
+      item.innerHTML = `
+        <div>
+          <span class="notice-date">${n.date}</span>
+          <h4>${n.title}</h4>
+          <p>${n.desc}</p>
+        </div>
+        ${btnHtml}
+      `;
+      noticeList.appendChild(item);
+    });
+
+    // ২. বিকাশ নম্বর কপি করার ফাংশন
+    function copyText(text, feedbackId) {
+      const fb = document.getElementById(feedbackId);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          fb.textContent = 'কপি হয়েছে: ' + text;
+          setTimeout(() => { fb.textContent = ''; }, 3000);
+        });
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        fb.textContent = 'কপি হয়েছে: ' + text;
+        setTimeout(() => { fb.textContent = ''; }, 3000);
+      }
+    }
+
+    // ৩. ভর্তি ফরম ও ডাইনামিক জামাত সিলেক্টর
     const form = document.getElementById('admissionForm');
     const msg = document.getElementById('formMsg');
-
     const deptSelect = document.getElementById('dept');
     const classBox = document.getElementById('classBox');
     const classSelect = document.getElementById('className');
@@ -912,7 +680,6 @@
         "খুসুসী",
         "চতুর্থ জামাত"
       ],
-
       "নূরানী বিভাগ": [
         "১ম জামাত",
         "২য় জামাত",
@@ -922,42 +689,27 @@
     };
 
     deptSelect.addEventListener('change', function () {
-
       const selected = this.value;
-
-      classSelect.innerHTML =
-        '<option value="">জামাত নির্বাচন করুন</option>';
+      classSelect.innerHTML = '<option value="">জামাত নির্বাচন করুন</option>';
 
       if (classOptions[selected]) {
-
         classOptions[selected].forEach(function (item) {
-
           const option = document.createElement('option');
-
           option.value = item;
           option.textContent = item;
-
           classSelect.appendChild(option);
-
         });
-
         classBox.style.display = 'block';
         classSelect.required = true;
-
       } else {
-
         classBox.style.display = 'none';
         classSelect.required = false;
         classSelect.value = '';
-
       }
-
     });
 
     form.addEventListener('submit', function (e) {
-
       e.preventDefault();
-
       const name = document.getElementById('studentName').value.trim();
       const guardian = document.getElementById('guardianName').value.trim();
       const dept = deptSelect.value;
@@ -978,19 +730,15 @@
       const waUrl = `https://wa.me/8801811625585?text=${text}`;
 
       msg.style.display = 'block';
-
       msg.innerHTML =
         `জাযাকাল্লাহু খাইরান! আপনার আবেদনটি প্রস্তুত হয়েছে। ` +
         `<a href="${waUrl}" target="_blank" rel="noopener">WhatsApp-এ পাঠাতে এখানে ক্লিক করুন</a> ` +
         `অথবা সরাসরি <strong>০১৮১১-৬২৫৫৮৫</strong> নম্বরে কল করুন।`;
 
       form.reset();
-
       classBox.style.display = 'none';
       classSelect.required = false;
-      classSelect.innerHTML =
-        '<option value="">জামাত নির্বাচন করুন</option>';
-
+      classSelect.innerHTML = '<option value="">জামাত নির্বাচন করুন</option>';
     });
   </script>
 
