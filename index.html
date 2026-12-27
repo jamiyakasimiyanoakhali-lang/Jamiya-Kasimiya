@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = '''<!DOCTYPE html>
 <html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -122,10 +122,15 @@
     .identity-english {
       position: relative; z-index: 1; color: #ffffff;
       font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.5; text-align: center;
+      text-decoration: none;
     }
     .identity-arabic {
       position: relative; z-index: 1; font-family: 'Amiri', serif; color: #ffffff;
       font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.7; text-align: center; direction: rtl;
+      text-decoration: none;
+    }
+    .identity-logo-link {
+      position: relative; z-index: 1; display: block; text-decoration: none;
     }
     .site-logo {
       position: relative; z-index: 1; width: 145px; height: 145px;
@@ -134,6 +139,9 @@
     .identity-bangla {
       max-width: 1200px; margin: 12px auto 0; padding: 5px 0 0; color: #ffffff;
       font-size: clamp(1.8rem, 4.5vw, 3.2rem); font-weight: 700; line-height: 1.5; text-align: center;
+    }
+    .identity-bangla a {
+      color: inherit; text-decoration: none;
     }
     .identity-address {
       max-width: 1100px; margin: 5px auto 0; color: #ffffff;
@@ -633,11 +641,15 @@
   <div class="site-cover">
     <div class="identity-panel">
       <div class="identity-row">
-        <div class="identity-english">Shamsher Ali Jamiya Kasimiya Noakhali</div>
-        <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
-        <div class="identity-arabic">الجامعة القاسمية شمشير علي نواخالي</div>
+        <a href="#home" data-tab="home" class="identity-english">Shamsher Ali Jamiya Kasimiya Noakhali</a>
+        <a href="#home" data-tab="home" class="identity-logo-link" aria-label="মূল পাতা">
+          <img src="logo.png" alt="মাদরাসার লোগো" class="site-logo" />
+        </a>
+        <a href="#home" data-tab="home" class="identity-arabic">الجامعة القاسمية شمشير علي نواخالي</a>
       </div>
-      <h1 class="identity-bangla">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</h1>
+      <h1 class="identity-bangla">
+        <a href="#home" data-tab="home">শমশের আলী জামিয়া কাসিমিয়া নোয়াখালী</a>
+      </h1>
       <p class="identity-address">উত্তর নাজিরপুর (১নং ওয়ার্ড), চৌমুহনী পৌরসভা, বেগমগঞ্জ, নোয়াখালী।</p>
     </div>
 
@@ -1481,7 +1493,7 @@
         const item = document.createElement("div");
         item.className = "notice-item";
         const safeUrl = (n.linkUrl || "").trim();
-        const isExternal = /^https?:\/\//i.test(safeUrl);
+        const isExternal = /^https?:\\/\\//i.test(safeUrl);
         const isInternalTab = safeUrl.startsWith("#");
         const tabAttr = isInternalTab ? ` data-tab="${safeUrl.slice(1)}"` : "";
         const btnHtml = ((isExternal || isInternalTab) && n.linkText)
@@ -1505,7 +1517,7 @@
         const res = await fetch(NOTICE_SHEET_CSV_URL);
         if (!res.ok) throw new Error("Sheet fetch failed");
         const csvText = await res.text();
-        const rows = csvText.split(/\r?\n/).filter(Boolean);
+        const rows = csvText.split(/\\r?\\n/).filter(Boolean);
         const parsed = rows.slice(1).map(function (row) {
           const [date, title, desc, linkText, linkUrl] = parseCsvLine(row);
           return { date, title, desc, linkText, linkUrl };
@@ -1837,7 +1849,7 @@
 
     // ৭. পরীক্ষার ফলাফল (১ম সাময়িক -> ২য় সাময়িক -> বার্ষিক)
     const DEFAULT_JAMATS = [
-      "শরহে জামী",
+      "দশম (শরহে জামী)",
       "নবম (কাফিয়া)",
       "অষ্টম (হেদায়াতুন্নাহু)",
       "সপ্তম (নাহবেমীর)",
@@ -2272,3 +2284,10 @@
 
 </body>
 </html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("index.html updated successfully!")
+
